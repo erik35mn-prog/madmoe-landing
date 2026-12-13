@@ -1,225 +1,184 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MadMoe Enterprises, LLC | Not your ordinary company. Never ordinary ideas.</title>
-    <meta name="description" content="MadMoe Enterprises, LLC — Not your ordinary company. Never ordinary ideas. Built by Erik R. Moe and Patrick in Minneapolis, MN.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Plus Jakarta Sans', 'sans-serif'],
-                    },
-                    colors: {
-                        navy: {
-                            950: '#060B19',
-                            900: '#0B132B',
-                            800: '#1C2541',
-                        },
-                        gold: {
-                            400: '#FBBF24',
-                            500: '#F59E0B',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MadMoe Enterprises, LLC | Not your ordinary company. Never ordinary ideas.</title>
+  <meta name="description" content="MadMoe Enterprises, LLC — Not your ordinary company. Never ordinary ideas. Built by Erik R. Moe and Patrick in Minneapolis." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-slate-50 text-slate-900 antialiased selection:bg-amber-400 selection:text-navy-950">
+<body class="bg-[#111215] text-[#f4f4f6] font-['Inter'] antialiased selection:bg-[#c6ff00] selection:text-[#111215]">
 
-    <!-- Header -->
-    <header class="sticky top-0 z-30 bg-navy-950/95 backdrop-blur border-b border-slate-800">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <a href="#top" class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-amber-400 text-navy-950 font-display font-extrabold text-lg flex items-center justify-center shadow">
-                    MM
-                </div>
-                <div>
-                    <span class="font-display font-bold text-white text-base sm:text-lg block leading-tight">MadMoe Enterprises, LLC</span>
-                    <span class="text-[11px] text-amber-400 font-medium">Minneapolis, MN</span>
-                </div>
-            </a>
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-50 bg-[#111215]/90 backdrop-blur border-b border-[#2a2d36]">
+    <div class="max-w-5xl mx-auto px-6 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center">
+        <img src="4%20%C2%B7%20Fed-Up%20Lime%401x.png" alt="MadMoe Enterprises, LLC" class="h-12 w-auto object-contain rounded" />
+      </a>
+      <nav class="hidden sm:flex items-center gap-7 text-sm text-gray-400">
+        <a href="#projects" class="hover:text-[#c6ff00] transition">Projects</a>
+        <a href="#story" class="hover:text-[#c6ff00] transition">Our Story</a>
+        <a href="#founders" class="hover:text-[#c6ff00] transition">Founders</a>
+        <a href="#contact" class="hover:text-[#c6ff00] transition">Contact</a>
+      </nav>
+      <a href="mailto:erik@madmoeenterprises.com" class="bg-[#c6ff00] text-[#111215] font-semibold text-sm px-4 py-2 rounded-full hover:opacity-90 transition">
+        Get in Touch
+      </a>
+    </div>
+  </header>
 
-            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
-                <a href="#story" class="hover:text-amber-400 transition-colors">Our Story</a>
-                <a href="#founders" class="hover:text-amber-400 transition-colors">Erik &amp; Patrick</a>
-                <a href="#projects" class="hover:text-amber-400 transition-colors">PWA Lineup</a>
-                <a href="#contact" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy-950 font-bold transition-colors">Contact</a>
-            </nav>
+  <main>
+    <!-- Hero Section with Your Exact Logo -->
+    <section class="py-16 sm:py-24 px-6 text-center border-b border-[#2a2d36]">
+      <div class="max-w-3xl mx-auto">
+        <img
+          src="4%20%C2%B7%20Fed-Up%20Lime%401x.png"
+          alt="MadMoe Enterprises — Est. 2026 — *we had to call it something."
+          class="mx-auto w-full max-w-md h-auto mb-8 rounded-xl"
+        />
+        <h1 class="font-['Plus_Jakarta_Sans'] text-3xl sm:text-5xl font-extrabold tracking-tight mb-5">
+          Not your ordinary company. <span class="text-[#c6ff00]">Never ordinary ideas.</span>
+        </h1>
+        <p class="text-gray-400 text-lg max-w-2xl mx-auto mb-8">
+          An independent venture and software studio building Progressive Web Apps, community platforms, and unconventional digital products.
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+          <a href="#projects" class="bg-[#c6ff00] text-[#111215] font-semibold px-6 py-3 rounded-full hover:opacity-90 transition">
+            Explore Current Projects
+          </a>
+          <a href="#story" class="bg-[#181a1f] border border-[#2a2d36] text-white font-medium px-6 py-3 rounded-full hover:border-[#c6ff00] transition">
+            Read Our Story
+          </a>
         </div>
-    </header>
+      </div>
+    </section>
 
-    <main id="top">
-        <!-- Hero & Opening Story -->
-        <section id="story" class="bg-navy-950 text-white py-16 sm:py-24 border-b border-slate-800">
-            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-amber-400 text-xs font-semibold mb-6">
-                    <span>Brand-New Venture • Honest &amp; Grounded</span>
-                </div>
+    <!-- Projects (Only Project #1 & Project #2) -->
+    <section id="projects" class="py-20 px-6 border-b border-[#2a2d36]">
+      <div class="max-w-5xl mx-auto">
+        <p class="text-[#c6ff00] text-xs font-bold tracking-widest uppercase mb-2">Active Pipeline</p>
+        <h2 class="font-['Plus_Jakarta_Sans'] text-3xl font-bold mb-3">What We’re Building</h2>
+        <p class="text-gray-400 max-w-2xl mb-10">
+          Focused, high-personality web applications built from the ground up.
+        </p>
 
-                <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-tight">
-                    MadMoe Enterprises, LLC
-                </h1>
-                <p class="mt-3 font-display font-bold text-lg sm:text-2xl text-amber-400">
-                    Not your ordinary company. Never ordinary ideas.
-                </p>
-
-                <p class="mt-8 text-base sm:text-lg text-slate-300 leading-relaxed text-left sm:text-center">
-                    MadMoe Enterprises is a brand-new venture started by two friends ready to see how far we can push our partnership—and take our friendship to a whole new level. Taking that leap together is a challenge all its own, and we aren't pretending it's going to be smooth every single day. We've already learned a few lessons that tested us, and we know we'll face personal issues along the way—some we share and some each of us carries on our own. Our goal is simple: stay straight with each other, put real energy into the work, back one another up when things get heavy, and come out stronger on the other side. We don't take this lightly, even when we're keeping things lighthearted and having fun building it.
-                </p>
-
-                <!-- Side-by-Side Photo Placeholder -->
-                <div class="mt-10 bg-navy-900/90 border border-dashed border-slate-700 rounded-3xl p-6 sm:p-8 max-w-2xl mx-auto">
-                    <p class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">Photo Slot — Coming Soon</p>
-                    <p class="text-sm text-slate-300">
-                        Reserved for a side-by-side photo of Erik R. Moe and Patrick—candid, silly, or relaxed—showing our real bond once we pick the photo.
-                    </p>
-                </div>
+        <div class="grid md:grid-cols-2 gap-6">
+          <!-- Project #1 -->
+          <div class="bg-[#181a1f] border border-[#2a2d36] hover:border-[#c6ff00] rounded-2xl p-7 flex flex-col justify-between transition">
+            <div>
+              <span class="inline-flex items-center gap-2 bg-[#c6ff00]/10 text-[#c6ff00] text-xs font-semibold px-3 py-1 rounded-full mb-4">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#c6ff00]"></span> Project #1 · In Development
+              </span>
+              <h3 class="text-xl font-bold mb-2">Timetax</h3>
+              <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                A mock-bureaucratic, sharp-witted interactive experience turning everyday time, deadlines, and life friction into an official audit you actually want to play.
+              </p>
             </div>
-        </section>
-
-        <!-- Founders Section -->
-        <section id="founders" class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl mb-12">
-                <span class="text-xs font-bold uppercase tracking-widest text-amber-600">The People Behind It</span>
-                <h2 class="mt-2 font-display font-extrabold text-3xl sm:text-4xl text-navy-950">
-                    Erik R. Moe &amp; Patrick
-                </h2>
-                <p class="mt-3 text-slate-600 text-base">
-                    We both carry personal issues—some we share and some each of us works through individually—and we aren't hiding from that. Building MadMoe Enterprises LLC is about holding ourselves accountable, backing each other up when life gets heavy, striving to make our lives better, and keeping the work fun and honest.
-                </p>
+            <div class="pt-4 border-t border-[#2a2d36] flex justify-between text-xs text-gray-400">
+              <span>Progressive Web App</span>
+              <span>Status: Active Build</span>
             </div>
+          </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <!-- Erik R. Moe -->
-                <article class="bg-white rounded-3xl border border-slate-200 p-7 sm:p-8 shadow-sm">
-                    <h3 class="font-display font-bold text-xl text-navy-950">Erik R. Moe</h3>
-                    <p class="text-xs font-semibold uppercase tracking-wider text-amber-600 mt-1">Co-Founder</p>
-                    <p class="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
-                        Before teaming up with Patrick to launch MadMoe Enterprises LLC, I worked mostly in customer service and saw a major Minneapolis big-box retailer from three completely different sides: starting on the corporate side in mail services, spending roughly 10 years at the third-party administrator handling that retailer's insurance claims, and—after a stretch of jobs that didn't work out in my favor and nearly four years of unemployment following the pandemic—returning to the same company at the store level. Experiencing corporate, claims, and store-floor operations gave me real-world perspective on how systems work and how people are treated. Today, while currently unemployed and working through personal challenges, I'm focused on building this venture with Patrick to make it fun, successful, and a step toward better lives for both of us.
-                    </p>
-                </article>
-
-                <!-- Patrick -->
-                <article class="bg-white rounded-3xl border border-dashed border-slate-300 p-7 sm:p-8 shadow-sm flex flex-col justify-between">
-                    <div>
-                        <h3 class="font-display font-bold text-xl text-navy-950">Patrick</h3>
-                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 mt-1">Co-Founder • Open Space</p>
-                        <p class="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
-                            This space is held open for Patrick to share his own background, past work or life experiences, personal goals, and what he wants included in his own words as we build MadMoe Enterprises LLC together.
-                        </p>
-                    </div>
-                </article>
+          <!-- Project #2 -->
+          <div class="bg-[#181a1f] border border-[#2a2d36] hover:border-[#c6ff00] rounded-2xl p-7 flex flex-col justify-between transition">
+            <div>
+              <span class="inline-flex items-center gap-2 bg-[#c6ff00]/10 text-[#c6ff00] text-xs font-semibold px-3 py-1 rounded-full mb-4">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#c6ff00]"></span> Project #2 · In Development
+              </span>
+              <h3 class="text-xl font-bold mb-2">LGBTQ+ Community Platform</h3>
+              <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                An evolving social, local discovery, and nightlife connection platform (currently undergoing rebranding from City Rooms) designed to connect communities, venues, and real-world events.
+              </p>
             </div>
-        </section>
-
-        <!-- PWA Lineup Section -->
-        <section id="projects" class="py-16 sm:py-24 bg-white border-y border-slate-200">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="max-w-3xl mb-12">
-                    <span class="text-xs font-bold uppercase tracking-widest text-amber-600">Current Priorities</span>
-                    <h2 class="mt-2 font-display font-extrabold text-3xl sm:text-4xl text-navy-950">
-                        Our PWA Lineup &amp; Release Focus
-                    </h2>
-                    <p class="mt-3 text-slate-600 text-base">
-                        We are focusing our energy right now on our first two releases—starting with Timetax, followed by our LGBTQ+ community platform—while keeping PWA App #3 and PWA App #4 to be announced at a later date and time.
-                    </p>
-                </div>
-
-                <div class="space-y-8">
-                    <!-- #1 Timetax -->
-                    <article class="rounded-3xl border-2 border-amber-400/70 bg-slate-50 p-7 sm:p-9">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                            <span class="px-3 py-1 rounded-full bg-amber-400 text-navy-950 text-xs font-extrabold uppercase tracking-wider">
-                                #1 First Release Priority
-                            </span>
-                            <span class="text-xs font-semibold text-slate-600">
-                                Status: Basic testing &amp; closing loopholes ahead of release
-                            </span>
-                        </div>
-                        <h3 class="font-display font-extrabold text-2xl text-navy-950">
-                            Timetax — The Official-ish Bureau of Questionable Life Choices (Purely for Laughs)
-                        </h3>
-                        <p class="mt-4 text-sm sm:text-base text-slate-700 leading-relaxed">
-                            Welcome to Timetax: a completely made-up, aggressively non-binding "bureaucracy" built as a game between friends to keep each other accountable—mostly by roasting our own habits in good fun. Nothing here is real life, legally binding, or remotely serious. If someone spends three hours "researching" a snack, vanishes off the face of the earth, or sets an ambitious plan and immediately gets distracted by a shiny object, Timetax treats it like a major fiscal event—complete with mock audits, dramatic paperwork energy, and playful reminders of how our choices ripple out to the people around us. It's all for entertainment, shared laughs, and lighthearted accountability—never to demean, tear down, or attack anyone. The real world already has enough harshness; Timetax is here so we can laugh together, stay real with each other, and still catch each other slipping with a grin.
-                        </p>
-                    </article>
-
-                    <!-- #2 LGBTQ+ Community Platform (City Rooms Rebrand in Progress) -->
-                    <article class="rounded-3xl border border-slate-200 bg-slate-50 p-7 sm:p-9">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                            <span class="px-3 py-1 rounded-full bg-navy-950 text-amber-400 text-xs font-extrabold uppercase tracking-wider">
-                                #2 Second Release • Full Rebrand in Progress
-                            </span>
-                            <span class="text-xs font-semibold text-slate-600">
-                                Current working title: City Rooms (Rebranding from title down)
-                            </span>
-                        </div>
-                        <h3 class="font-display font-extrabold text-2xl text-navy-950">
-                            LGBTQ+ Community Platform (Currently Titled "City Rooms")
-                        </h3>
-                        <p class="mt-4 text-sm sm:text-base text-slate-700 leading-relaxed">
-                            This PWA is currently going through a full rebrand—starting with the title itself and continuing all the way through its look and identity—and along the way we'll keep thinking of other fun features to add so it becomes something all users are proud to be part of. We want to stress publicly that this platform represents and welcomes the LGBTQ+ community across the United States for making connections and new friends, with zero tolerance for posting negative facts or promoting hatred against any minority community. Planned capabilities include U.S.-wide chat, an optional one-on-one video chat feature for private conversations when chosen, city-based chat rooms hosting up to 50 screen names each, and a community resources list inside the cities section so users can reference helpful support and outreach when needed.
-                        </p>
-                        <p class="mt-3 text-sm sm:text-base text-slate-700 leading-relaxed">
-                            <strong>National Rollout Plan:</strong> Our second release is planned as a major national rollout on a chosen day—working to line up nightclubs, bars, and vendors who can partner with Erik and Patrick at MadMoe Enterprises to help plan a seamless, memorable launch.
-                        </p>
-                    </article>
-
-                    <!-- #3 & #4 To Be Announced -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <article class="rounded-3xl border border-dashed border-slate-300 bg-white p-7">
-                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">PWA App #3</span>
-                            <h3 class="mt-1 font-display font-bold text-xl text-navy-950">To Be Announced</h3>
-                            <p class="mt-3 text-sm text-slate-600 leading-relaxed">
-                           src="4%20%C2%B7%20Fed-Up%20Lime%401x.png"
-                            </p>
-                        </article>
-
-                        <article class="rounded-3xl border border-dashed border-slate-300 bg-white p-7">
-                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">PWA App #4</span>
-                            <h3 class="mt-1 font-display font-bold text-xl text-navy-950">To Be Announced</h3>
-                            <p class="mt-3 text-sm text-slate-600 leading-relaxed">
-                                Details for PWA App #4 will be announced at a later date and time while we focus on our first two releases.
-                            </p>
-                        </article>
-                    </div>
-                </div>
+            <div class="pt-4 border-t border-[#2a2d36] flex justify-between text-xs text-gray-400">
+              <span>Progressive Web App</span>
+              <span>Status: Rebranding &amp; Build</span>
             </div>
-        </section>
-
-        <!-- Contact & Addresses -->
-        <section id="contact" class="py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-navy-950 text-white rounded-3xl p-8 sm:p-10">
-                <h2 class="font-display font-extrabold text-2xl sm:text-3xl">Connect with MadMoe Enterprises, LLC</h2>
-                <p class="mt-2 text-sm sm:text-base text-slate-300">
-                    Planned domain contact points for <span class="text-amber-400 font-medium">madmoeenterprises.com</span> as email routing and mailboxes are finalized:
-                </p>
-                <div class="mt-6 flex flex-wrap gap-3 text-xs sm:text-sm">
-                    <span class="px-3.5 py-2 rounded-xl bg-navy-900 border border-slate-800 text-slate-200">erik@madmoeenterprises.com</span>
-                    <span class="px-3.5 py-2 rounded-xl bg-navy-900 border border-slate-800 text-slate-200">patrick@madmoeenterprises.com</span>
-                    <span class="px-3.5 py-2 rounded-xl bg-navy-900 border border-slate-800 text-slate-200">press@madmoeenterprises.com</span>
-                    <span class="px-3.5 py-2 rounded-xl bg-navy-900 border border-slate-800 text-slate-200">legal@madmoeenterprises.com</span>
-                    <span class="px-3.5 py-2 rounded-xl bg-navy-900 border border-slate-800 text-slate-200">noreply@madmoeenterprises.com</span>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="bg-navy-950 text-slate-400 border-t border-slate-800 py-8 text-xs">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p>&copy; 2026 MadMoe Enterprises, LLC. Not your ordinary company. Never ordinary ideas.</p>
-            <p>Co-founded by Erik R. Moe &amp; Patrick • Minneapolis, MN</p>
+          </div>
         </div>
-    </footer>
+      </div>
+    </section>
+
+    <!-- Our Story -->
+    <section id="story" class="py-20 px-6 border-b border-[#2a2d36]">
+      <div class="max-w-5xl mx-auto">
+        <p class="text-[#c6ff00] text-xs font-bold tracking-widest uppercase mb-2">About Us</p>
+        <h2 class="font-['Plus_Jakarta_Sans'] text-3xl font-bold mb-6">Two Partners. Zero Corporate Fluff.</h2>
+        <div class="bg-[#181a1f] border border-[#2a2d36] rounded-2xl p-8 text-gray-300 space-y-4 leading-relaxed">
+          <p>
+            MadMoe Enterprises, LLC is a two-person venture started by me and Patrick—ready to see how far we can push a partnership when we put everything we have into one roof. Starting a business together is a challenge all on its own, and we aren't pretending it's going to be smooth every single day.
+          </p>
+          <p>
+            We've already learned a few lessons that humbled us, and we know we'll face personal issues along the way. That's just real life. What matters is how we deal with it when it shows up. Our goal is simple: stay straight with each other, put real energy into the work, back each other up when things get heavy, and come out stronger on the other side. We don't take this lightly, even when we're keeping things lighthearted and having fun doing it.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Founders -->
+    <section id="founders" class="py-20 px-6 border-b border-[#2a2d36]">
+      <div class="max-w-5xl mx-auto">
+        <p class="text-[#c6ff00] text-xs font-bold tracking-widest uppercase mb-2">Leadership</p>
+        <h2 class="font-['Plus_Jakarta_Sans'] text-3xl font-bold mb-8">The Co-Founders</h2>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="bg-[#181a1f] border border-[#2a2d36] rounded-2xl p-7">
+            <p class="text-[#c6ff00] text-xs font-bold tracking-wider uppercase mb-1">Co-Founder</p>
+            <h3 class="text-xl font-bold mb-3">Erik R. Moe</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Before teaming up with Patrick to launch MadMoe Enterprises LLC, I worked mostly in customer service and across multiple areas of a major Minneapolis big-box retailer—starting at the corporate level in mail services, spending roughly 10 years at the third-party administrator handling that retailer's insurance claims, and—after a stretch of jobs that didn't work out in my favor and nearly four years of unemployment following the pandemic—later spending a few years at the store level. That mix gave me a real look at how different departments, systems, and processes come together, as well as how people are treated. Today, while currently unemployed and working through personal challenges, I'm focused on building this venture with Patrick to make it fun, successful, and a step toward better lives for both of us.
+            </p>
+          </div>
+
+          <div class="bg-[#181a1f] border border-[#2a2d36] rounded-2xl p-7">
+            <p class="text-[#c6ff00] text-xs font-bold tracking-wider uppercase mb-1">Co-Founder</p>
+            <h3 class="text-xl font-bold mb-3">Patrick</h3>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Co-founder and partner at MadMoe Enterprises, LLC. Bio and direct focus areas coming soon.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-20 px-6">
+      <div class="max-w-5xl mx-auto">
+        <p class="text-[#c6ff00] text-xs font-bold tracking-widest uppercase mb-2">Direct Lines</p>
+        <h2 class="font-['Plus_Jakarta_Sans'] text-3xl font-bold mb-3">Contact MadMoe Enterprises</h2>
+        <p class="text-gray-400 mb-8">Reach out directly to our team for partnerships, press inquiries, or legal correspondence.</p>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <a href="mailto:erik@madmoeenterprises.com" class="bg-[#181a1f] border border-[#2a2d36] hover:border-[#c6ff00] rounded-xl p-5 transition">
+            <span class="block text-xs text-gray-400 mb-1">Erik R. Moe</span>
+            <span class="text-[#c6ff00] font-semibold text-sm break-all">erik@madmoeenterprises.com</span>
+          </a>
+          <a href="mailto:patrick@madmoeenterprises.com" class="bg-[#181a1f] border border-[#2a2d36] hover:border-[#c6ff00] rounded-xl p-5 transition">
+            <span class="block text-xs text-gray-400 mb-1">Patrick</span>
+            <span class="text-[#c6ff00] font-semibold text-sm break-all">patrick@madmoeenterprises.com</span>
+          </a>
+          <a href="mailto:press@madmoeenterprises.com" class="bg-[#181a1f] border border-[#2a2d36] hover:border-[#c6ff00] rounded-xl p-5 transition">
+            <span class="block text-xs text-gray-400 mb-1">Media &amp; Press</span>
+            <span class="text-[#c6ff00] font-semibold text-sm break-all">press@madmoeenterprises.com</span>
+          </a>
+          <a href="mailto:legal@madmoeenterprises.com" class="bg-[#181a1f] border border-[#2a2d36] hover:border-[#c6ff00] rounded-xl p-5 transition">
+            <span class="block text-xs text-gray-400 mb-1">Legal &amp; Compliance</span>
+            <span class="text-[#c6ff00] font-semibold text-sm break-all">legal@madmoeenterprises.com</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-[#2a2d36] py-8 px-6 text-sm text-gray-400">
+    <div class="max-w-5xl mx-auto flex flex-wrap justify-between items-center gap-4">
+      <div>&copy; 2026 MadMoe Enterprises, LLC. All rights reserved.</div>
+      <div>*we had to call it something.</div>
+    </div>
+  </footer>
 
 </body>
 </html>
