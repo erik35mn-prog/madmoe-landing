@@ -1,1079 +1,598 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MadMoe Enterprises, LLC | Progressive Web Apps from Minneapolis</title>
-    <meta name="description" content="MadMoe Enterprises, LLC — Building playful, practical Progressive Web Apps from Minneapolis, MN. Creators of TimeTax, MyDecades, and City Rooms.">
-    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome for crisp iconography -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Plus Jakarta Sans', 'sans-serif'],
-                    },
-                    colors: {
-                        navy: {
-                            950: '#060B19',
-                            900: '#0B132B',
-                            800: '#1C2541',
-                            700: '#3A506B',
-                        },
-                        gold: {
-                            400: '#FBBF24',
-                            500: '#F59E0B',
-                            600: '#D97706',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MadMoe Enterprises, LLC — Not your ordinary company.</title>
+  <meta name="description" content="MadMoe Enterprises, LLC is a two-person software and digital venture studio founded by Erik R. Moe and Patrick. Not your ordinary company. Never ordinary ideas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #111215;
+      --surface: #181a1f;
+      --surface-hover: #1f2229;
+      --border: #2a2d36;
+      --text: #f4f4f6;
+      --muted: #9ca3af;
+      --lime: #c6ff00;
+      --lime-dim: rgba(198, 255, 0, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(17, 18, 21, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-brand span.white {
+      color: #ffffff;
+    }
+
+    .nav-brand span.lime {
+      color: var(--lime);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.925rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--lime);
+    }
+
+    .nav-cta {
+      background: var(--lime);
+      color: #111215;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .nav-cta:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 80px 0 64px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-logo-wrap {
+      max-width: 440px;
+      margin: 0 auto 28px;
+    }
+
+    .hero-logo-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Fallback Wordmark if logo.png hasn't been uploaded yet */
+    .wordmark-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 16px 0;
+    }
+
+    .wordmark-est {
+      color: var(--lime);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+    }
+
+    .wordmark-main {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(3rem, 8vw, 4.5rem);
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+    }
+
+    .wordmark-main .w {
+      color: #ffffff;
+    }
+
+    .wordmark-main .l {
+      color: var(--lime);
+    }
+
+    .wordmark-sub {
+      color: var(--lime);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.34em;
+      margin-top: 4px;
+    }
+
+    .wordmark-note {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 2px;
+    }
+
+    .hero-tagline {
+      font-size: clamp(1.35rem, 3vw, 1.9rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .hero-tagline span {
+      color: var(--lime);
+    }
+
+    .hero-sub {
+      max-width: 640px;
+      margin: 0 auto 32px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--lime);
+      color: #111215;
+      font-weight: 600;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 500;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      transition: border-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--lime);
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-label {
+      color: var(--lime);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      max-width: 680px;
+      margin-bottom: 40px;
+    }
+
+    /* Projects Grid (2 Active Projects Only) */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--lime);
+      transform: translateY(-2px);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--lime-dim);
+      color: var(--lime);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      width: fit-content;
+      margin-bottom: 16px;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--lime);
+    }
+
+    .card h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .card-meta {
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* About & Founders */
+    .story-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 32px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .story-box p + p {
+      margin-top: 16px;
+    }
+
+    .founders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .founder-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .founder-role {
+      color: var(--lime);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .founder-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    .founder-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Contact & Footer */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .contact-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      transition: border-color 0.15s ease;
+    }
+
+    .contact-item:hover {
+      border-color: var(--lime);
+    }
+
+    .contact-item small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-bottom: 4px;
+    }
+
+    .contact-item span {
+      color: var(--lime);
+      font-weight: 600;
+      font-size: 0.92rem;
+      word-break: break-all;
+    }
+
+    footer {
+      padding: 36px 0;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-900 antialiased selection:bg-amber-400 selection:text-navy-950">
+<body>
 
-    <!-- Navigation Bar -->
-    <header class="sticky top-0 z-40 w-full bg-navy-950/90 backdrop-blur-md border-b border-slate-800/80 transition-all">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
-                <!-- Brand Logo -->
-                <a href="#" class="flex items-center gap-3 group">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-navy-950 font-display font-extrabold text-xl shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
-                        M
-                    </div>
-                    <div>
-                        <span class="font-display font-bold text-white text-lg tracking-tight block leading-none">MadMoe</span>
-                        <span class="text-[11px] font-medium uppercase tracking-widest text-amber-400">Enterprises, LLC</span>
-                    </div>
-                </a>
+  <header>
+    <div class="container nav">
+      <a href="#" class="nav-brand">
+        <span class="white">mad</span><span class="lime">moe</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#story">Our Story</a>
+        <a href="#founders">Founders</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="mailto:erik@madmoeenterprises.com" class="nav-cta">Get in Touch</a>
+    </div>
+  </header>
 
-                <!-- Desktop Navigation -->
-                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-                    <a href="#apps" class="hover:text-amber-400 transition-colors">Our Apps</a>
-                    <a href="#pwa-guide" class="hover:text-amber-400 transition-colors">How PWAs Work</a>
-                    <a href="#reviews" class="hover:text-amber-400 transition-colors">Reviews & Buzz</a>
-                    <a href="#about" class="hover:text-amber-400 transition-colors">About</a>
-                </nav>
-
-                <!-- CTA & Mobile Menu Button -->
-                <div class="flex items-center gap-3">
-                    <button onclick="openContactModal()" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy-950 font-semibold text-sm shadow-md shadow-amber-400/10 transition-all cursor-pointer">
-                        <span>Get in Touch</span>
-                        <i class="fa-solid fa-arrow-right text-xs"></i>
-                    </button>
-                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 transition-colors">
-                        <i class="fa-solid fa-bars text-xl"></i>
-                    </button>
-                </div>
-            </div>
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-logo-wrap">
+          <img
+            src="logo.png"
+            alt="MadMoe Enterprises — Est. 2026 — *we had to call it something."
+            class="hero-logo-img"
+            onerror="this.style.display='none'; document.getElementById('wordmark-fallback').style.display='flex';"
+          />
+          <div id="wordmark-fallback" class="wordmark-fallback">
+            <div class="wordmark-est">EST. 2026</div>
+            <div class="wordmark-main"><span class="w">mad</span><span class="l">moe</span></div>
+            <div class="wordmark-sub">ENTERPRISES*</div>
+            <div class="wordmark-note">*we had to call it something.</div>
+          </div>
         </div>
 
-        <!-- Mobile Dropdown Navigation -->
-        <div id="mobile-menu" class="hidden md:hidden bg-navy-900 border-b border-slate-800 px-4 pt-2 pb-6 space-y-2">
-            <a href="#apps" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800 font-medium">Our Apps</a>
-            <a href="#pwa-guide" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800 font-medium">How PWAs Work</a>
-            <a href="#reviews" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800 font-medium">Reviews & Buzz</a>
-            <a href="#about" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800 font-medium">About MadMoe</a>
-            <button onclick="toggleMobileMenu(); openContactModal();" class="w-full mt-2 px-4 py-3 rounded-xl bg-amber-400 text-navy-950 font-semibold text-center">
-                Contact Us
-            </button>
+        <h1 class="hero-tagline">Not your ordinary company. <span>Never ordinary ideas.</span></h1>
+        <p class="hero-sub">
+          An independent venture and software studio building Progressive Web Apps, community platforms, and unconventional digital products.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn-primary">Explore Current Projects</a>
+          <a href="#story" class="btn-secondary">Read Our Story</a>
         </div>
-    </header>
-
-    <!-- Hero Section -->
-    <section class="relative overflow-hidden bg-navy-950 text-white pt-16 pb-24 sm:pt-24 sm:pb-32">
-        <!-- Ambient Decorative Gradients -->
-        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-96 bg-gradient-to-tr from-amber-500/15 via-emerald-500/10 to-indigo-500/15 blur-3xl pointer-events-none rounded-full"></div>
-
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <!-- Minneapolis Location Pill -->
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/90 border border-slate-800 text-xs sm:text-sm font-medium text-amber-400 mb-8 shadow-inner">
-                <i class="fa-solid fa-location-dot"></i>
-                <span>Crafted in Minneapolis, Minnesota</span>
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            </div>
-
-            <!-- Main Headline -->
-            <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight max-w-4xl mx-auto leading-[1.1]">
-                Building <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-orange-400">playful, practical</span> Progressive Web Apps.
-            </h1>
-
-            <!-- Subheadline -->
-            <p class="mt-6 text-lg sm:text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed font-normal">
-                MadMoe Enterprises, LLC designs zero-friction web applications that install straight to your home screen—blending sharp utility, nostalgic storytelling, and unapologetic humor.
-            </p>
-
-            <!-- Action Buttons -->
-            <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="#apps" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-amber-400 hover:bg-amber-300 text-navy-950 font-bold text-base shadow-xl shadow-amber-500/20 transition-all flex items-center justify-center gap-2">
-                    <span>Explore Our Suite</span>
-                    <i class="fa-solid fa-chevron-down text-xs"></i>
-                </a>
-                <a href="#pwa-guide" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white border border-slate-700 font-semibold text-base transition-all flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-mobile-screen-button text-emerald-400"></i>
-                    <span>No App Store Required</span>
-                </a>
-            </div>
-
-            <!-- Key Highlights Strip -->
-            <div class="mt-16 pt-10 border-t border-slate-800/80 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto text-center">
-                <div>
-                    <div class="font-display font-bold text-2xl sm:text-3xl text-white">3</div>
-                    <div class="text-xs sm:text-sm text-slate-400 mt-1">Flagship PWAs</div>
-                </div>
-                <div>
-                    <div class="font-display font-bold text-2xl sm:text-3xl text-emerald-400">0 MB</div>
-                    <div class="text-xs sm:text-sm text-slate-400 mt-1">App Store Bloat</div>
-                </div>
-                <div>
-                    <div class="font-display font-bold text-2xl sm:text-3xl text-amber-400">100%</div>
-                    <div class="text-xs sm:text-sm text-slate-400 mt-1">Cross-Device Ready</div>
-                </div>
-                <div>
-                    <div class="font-display font-bold text-2xl sm:text-3xl text-white">4.9 ★</div>
-                    <div class="text-xs sm:text-sm text-slate-400 mt-1">Early Tester Rating</div>
-                </div>
-            </div>
-        </div>
+      </div>
     </section>
 
-    <!-- Apps Showcase Section -->
-    <section id="apps" class="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-16">
-            <span class="text-xs font-bold uppercase tracking-widest text-amber-600 bg-amber-100 px-3 py-1 rounded-full">Product Portfolio</span>
-            <h2 class="mt-4 font-display font-extrabold text-3xl sm:text-5xl text-navy-950 tracking-tight">
-                Three Apps. Zero Friction.
-            </h2>
-            <p class="mt-4 text-slate-600 text-base sm:text-lg">
-                Whether you're holding habitually late friends accountable, curating your personal timeline, or discovering your next stay, our PWAs launch instantly in any browser.
-            </p>
-        </div>
+    <!-- Projects -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-label">Active Pipeline</div>
+        <h2 class="section-title">What We’re Building</h2>
+        <p class="section-desc">
+          We focus on focused, high-personality web applications built from the ground up. No bloated roadmaps—just the products actively in motion.
+        </p>
 
-        <!-- 3-Column App Grid -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
-
-            <!-- CARD 1: TimeTax -->
-            <article class="bg-white rounded-3xl border border-slate-200/90 shadow-xl shadow-slate-200/50 overflow-hidden flex flex-col justify-between hover:-translate-y-1.5 transition-all duration-300">
-                <div>
-                    <!-- Custom App Banner / Interactive Mini-Mockup -->
-                    <div class="bg-gradient-to-br from-navy-950 via-navy-900 to-slate-900 p-6 text-white relative overflow-hidden">
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-semibold border border-amber-400/30">
-                                Social Accountability
-                            </span>
-                            <span class="text-xs text-slate-400 font-mono">PWA v2.4</span>
-                        </div>
-                        <!-- Mini UI Mockup inside card -->
-                        <div class="bg-navy-950/90 border border-slate-800 rounded-2xl p-4 shadow-inner">
-                            <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
-                                <span>ACTIVE WAIT • PATRICK</span>
-                                <span class="text-rose-400 font-semibold animate-pulse">● LATE</span>
-                            </div>
-                            <div class="font-mono text-2xl font-bold text-amber-400 tracking-wider">00:14:38</div>
-                            <div class="mt-3 grid grid-cols-2 gap-2">
-                                <div class="bg-white text-navy-950 rounded-lg px-2.5 py-1.5 text-[11px] font-bold flex items-center gap-1.5 shadow-sm">
-                                    <span>🔥</span><span>The Weekly Roast</span>
-                                </div>
-                                <div class="bg-white text-navy-950 rounded-lg px-2.5 py-1.5 text-[11px] font-bold flex items-center gap-1.5 shadow-sm">
-                                    <span>🏆</span><span>Trophy Case</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Card Body -->
-                    <div class="p-6 sm:p-8">
-                        <div class="flex items-center gap-3 mb-2">
-                            <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl shadow-sm">
-                                <i class="fa-solid fa-stopwatch"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-display font-bold text-2xl text-navy-950">TimeTax</h3>
-                                <p class="text-xs font-medium text-slate-500">Also known as Moe's Time Tracker</p>
-                            </div>
-                        </div>
-
-                        <p class="mt-4 text-slate-600 text-sm leading-relaxed">
-                            A sassy, gamified lateness-tracking PWA built to turn chronic tardiness into comedy gold. Start an Active Wait timer, tally Petty Points, and let the public record speak for itself.
-                        </p>
-
-                        <!-- Feature Checklist -->
-                        <ul class="mt-6 space-y-2.5 text-sm text-slate-700">
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-circle-check text-amber-500 mt-1"></i>
-                                <span><strong>Live Countdown & Active Wait:</strong> Real-time tracking down to the second.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-circle-check text-amber-500 mt-1"></i>
-                                <span><strong>Petty Points Public Record:</strong> Weekly Roasts, Trophy Case & Excuse Exchange.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-circle-check text-amber-500 mt-1"></i>
-                                <span><strong>Comedic Penalties:</strong> Fair, hilarious paybacks for repeat offenders.</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Card Footer Actions -->
-                <div class="px-6 pb-8 sm:px-8 pt-2 flex flex-col sm:flex-row gap-3">
-                    <button onclick="openAppModal('timetax')" class="flex-1 py-3.5 px-5 rounded-xl bg-navy-950 hover:bg-navy-800 text-white font-semibold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer">
-                        <i class="fa-solid fa-rocket text-amber-400"></i>
-                        <span>Interactive Preview</span>
-                    </button>
-                    <button onclick="openInstallModal('TimeTax')" class="py-3.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer" title="Install PWA Guide">
-                        <i class="fa-solid fa-download"></i>
-                        <span class="sm:hidden">Install PWA</span>
-                    </button>
-                </div>
-            </article>
-
-            <!-- CARD 2: MyDecades -->
-            <article class="bg-white rounded-3xl border border-slate-200/90 shadow-xl shadow-slate-200/50 overflow-hidden flex flex-col justify-between hover:-translate-y-1.5 transition-all duration-300">
-                <div>
-                    <!-- Custom App Banner / Interactive Mini-Mockup -->
-                    <div class="bg-gradient-to-br from-indigo-950 via-purple-950 to-navy-950 p-6 text-white relative overflow-hidden">
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="px-3 py-1 rounded-full bg-purple-400/20 text-purple-200 text-xs font-semibold border border-purple-400/30">
-                                Nostalgia & Milestones
-                            </span>
-                            <span class="text-xs text-slate-400 font-mono">Web & Mobile</span>
-                        </div>
-                        <!-- Mini UI Mockup inside card -->
-                        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 shadow-inner">
-                            <div class="flex items-center justify-between text-xs text-purple-200 mb-2">
-                                <span>TIMELINE CAPSULE</span>
-                                <span class="font-semibold">1980s — 2020s</span>
-                            </div>
-                            <div class="flex items-center gap-2 overflow-hidden">
-                                <span class="px-2.5 py-1 rounded-lg bg-amber-400 text-navy-950 font-bold text-xs">80s Mixtape</span>
-                                <span class="px-2.5 py-1 rounded-lg bg-white/15 text-white font-medium text-xs">90s Arcade</span>
-                                <span class="px-2.5 py-1 rounded-lg bg-white/15 text-white font-medium text-xs">00s Roadtrip</span>
-                            </div>
-                            <p class="mt-2.5 text-[11px] text-slate-300 truncate">
-                                ✨ "Summer of '98 — First car & Minneapolis lakes"
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Card Body -->
-                    <div class="p-6 sm:p-8">
-                        <div class="flex items-center gap-3 mb-2">
-                            <div class="w-11 h-11 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-xl shadow-sm">
-                                <i class="fa-solid fa-record-vinyl"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-display font-bold text-2xl text-navy-950">MyDecades</h3>
-                                <p class="text-xs font-medium text-slate-500">Personal Eras & Memory Vault</p>
-                            </div>
-                        </div>
-
-                        <p class="mt-4 text-slate-600 text-sm leading-relaxed">
-                            A warm, nostalgic mobile and web PWA designed to celebrate your life's defining eras. Organize milestones, cultural touchstones, and personal stories decade by decade.
-                        </p>
-
-                        <!-- Feature Checklist -->
-                        <ul class="mt-6 space-y-2.5 text-sm text-slate-700">
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-circle-check text-indigo-600 mt-1"></i>
-                                <span><strong>Decade-by-Decade Chapters:</strong> Curate memories from the 70s, 80s, 90s, and beyond.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-circle-check text-indigo-600 mt-1"></i>
-                                <span><strong>Milestone Storytelling:</strong> Pair life events with music, photos, and personal notes.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-circle-check text-indigo-600 mt-1"></i>
-                                <span><strong>Offline-First Vault:</strong> Browse your personal timeline anytime, anywhere.</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Card Footer Actions -->
-                <div class="px-6 pb-8 sm:px-8 pt-2 flex flex-col sm:flex-row gap-3">
-                    <button onclick="openAppModal('mydecades')" class="flex-1 py-3.5 px-5 rounded-xl bg-navy-950 hover:bg-navy-800 text-white font-semibold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer">
-                        <i class="fa-solid fa-sparkles text-amber-400"></i>
-                        <span>Interactive Preview</span>
-                    </button>
-                    <button onclick="openInstallModal('MyDecades')" class="py-3.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer" title="Install PWA Guide">
-                        <i class="fa-solid fa-download"></i>
-                        <span class="sm:hidden">Install PWA</span>
-                    </button>
-                </div>
-            </article>
-
-            <!-- CARD 3: City Rooms -->
-            <article class="bg-white rounded-3xl border-2 border-emerald-500/30 shadow-xl shadow-emerald-950/5 overflow-hidden flex flex-col justify-between hover:-translate-y-1.5 transition-all duration-300 relative">
-                <!-- Live Badge -->
-                <div class="absolute top-4 right-4 z-10">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500 text-navy-950 text-xs font-extrabold shadow-lg">
-                        <span class="w-2 h-2 rounded-full bg-navy-950 animate-ping"></span>
-                        LIVE APP
-                    </span>
-                </div>
-
-                <div>
-                    <!-- Custom App Banner / Interactive Mini-Mockup -->
-                    <div class="bg-gradient-to-br from-emerald-950 via-teal-950 to-navy-950 p-6 text-white relative overflow-hidden">
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="px-3 py-1 rounded-full bg-emerald-400/20 text-emerald-300 text-xs font-semibold border border-emerald-400/30">
-                                Stays & Spaces
-                            </span>
-                        </div>
-                        <!-- Mini UI Mockup inside card -->
-                        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 shadow-inner">
-                            <div class="flex items-center justify-between text-xs text-emerald-200 mb-2">
-                                <span><i class="fa-solid fa-magnifying-glass mr-1"></i> Minneapolis • North Loop</span>
-                                <span class="text-amber-300 font-bold">4.9 ★</span>
-                            </div>
-                            <div class="flex items-center justify-between bg-navy-950/70 rounded-xl p-2.5">
-                                <div>
-                                    <div class="text-xs font-bold text-white">Skyline Corner Loft</div>
-                                    <div class="text-[11px] text-slate-300">Instant PWA Booking • Verified</div>
-                                </div>
-                                <span class="px-2.5 py-1 rounded-lg bg-emerald-500 text-navy-950 font-extrabold text-xs">Explore</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Card Body -->
-                    <div class="p-6 sm:p-8">
-                        <div class="flex items-center gap-3 mb-2">
-                            <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl shadow-sm">
-                                <i class="fa-solid fa-city"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-display font-bold text-2xl text-navy-950">City Rooms</h3>
-                                <p class="text-xs font-medium text-emerald-700">Modern Accommodation Discovery</p>
-                            </div>
-                        </div>
-
-                        <p class="mt-4 text-slate-600 text-sm leading-relaxed">
-                            A sleek, lightning-fast accommodation and room-discovery PWA engineered for effortless browsing, transparent room details, and instant mobile access without app-store clutter.
-                        </p>
-
-                        <!-- Feature Checklist -->
-                        <ul class="mt-6 space-y-2.5 text-sm text-slate-700">
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-circle-check text-emerald-600 mt-1"></i>
-                                <span><strong>Curated Urban Spaces:</strong> Discover vetted rooms and boutique stays effortlessly.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-circle-check text-emerald-600 mt-1"></i>
-                                <span><strong>Instant Filter & Discovery:</strong> Smooth, native-app gestures right in your browser.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-circle-check text-emerald-600 mt-1"></i>
-                                <span><strong>Live Hosted Deployment:</strong> Ready to launch right now on desktop or mobile.</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Card Footer Actions -->
-                <div class="px-6 pb-8 sm:px-8 pt-2 flex flex-col sm:flex-row gap-3">
-                    <a href="https://cityroomsproject2026.web.app/" target="_blank" rel="noopener noreferrer" class="flex-1 py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 transition-all flex items-center justify-center gap-2">
-                        <span>Launch Live App</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-                    </a>
-                    <button onclick="openInstallModal('City Rooms')" class="py-3.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer" title="Install PWA Guide">
-                        <i class="fa-solid fa-download"></i>
-                        <span class="sm:hidden">Install PWA</span>
-                    </button>
-                </div>
-            </article>
-
-        </div>
-    </section>
-
-    <!-- How PWAs Work / Install Straight to Your Home Screen Banner -->
-    <section id="pwa-guide" class="py-16 sm:py-24 bg-navy-950 text-white relative overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="bg-gradient-to-br from-navy-900 to-slate-900 border border-slate-800 rounded-3xl p-8 sm:p-12 lg:p-16 shadow-2xl">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                    <!-- Left Copy -->
-                    <div class="lg:col-span-6">
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-5">
-                            <i class="fa-solid fa-bolt"></i>
-                            <span>Zero-Friction Technology</span>
-                        </div>
-                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight leading-tight">
-                            Install Straight to Your Home Screen.
-                        </h2>
-                        <p class="mt-4 text-slate-300 text-base leading-relaxed">
-                            Every MadMoe Enterprises application is built as a modern <strong>Progressive Web App (PWA)</strong>. Enjoy full-screen native speed, offline resilience, and instant updates—without downloading massive files or waiting on app store approvals.
-                        </p>
-
-                        <!-- Interactive OS Switcher Tabs -->
-                        <div class="mt-8">
-                            <div class="inline-flex p-1 rounded-xl bg-navy-950 border border-slate-800 mb-5">
-                                <button id="tab-ios" onclick="switchInstallTab('ios')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-amber-400 text-navy-950 transition-all cursor-pointer">
-                                    <i class="fa-brands fa-apple mr-1.5"></i>iPhone / Safari
-                                </button>
-                                <button id="tab-android" onclick="switchInstallTab('android')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-all cursor-pointer">
-                                    <i class="fa-brands fa-android mr-1.5"></i>Android / Chrome
-                                </button>
-                                <button id="tab-desktop" onclick="switchInstallTab('desktop')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-all cursor-pointer">
-                                    <i class="fa-solid fa-desktop mr-1.5"></i>Desktop
-                                </button>
-                            </div>
-
-                            <!-- Dynamic Tab Instructions -->
-                            <div id="install-instructions" class="bg-navy-950/80 border border-slate-800 rounded-2xl p-5 text-sm text-slate-200 space-y-3">
-                                <div class="flex items-center gap-3">
-                                    <span class="w-6 h-6 rounded-full bg-amber-400/20 text-amber-400 font-bold text-xs flex items-center justify-center shrink-0">1</span>
-                                    <span>Open the app link in <strong>Safari</strong> on your iPhone or iPad.</span>
-                                </div>
-                                <div class="flex items-center gap-3">
-                                    <span class="w-6 h-6 rounded-full bg-amber-400/20 text-amber-400 font-bold text-xs flex items-center justify-center shrink-0">2</span>
-                                    <span>Tap the <strong>Share</strong> icon (<i class="fa-solid fa-arrow-up-from-bracket text-amber-400"></i>) at the bottom of your screen.</span>
-                                </div>
-                                <div class="flex items-center gap-3">
-                                    <span class="w-6 h-6 rounded-full bg-amber-400/20 text-amber-400 font-bold text-xs flex items-center justify-center shrink-0">3</span>
-                                    <span>Scroll down and select <strong>"Add to Home Screen"</strong> for a full-screen app icon.</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Right Visual Feature Cards -->
-                    <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div class="bg-navy-950/90 border border-slate-800/90 p-6 rounded-2xl">
-                            <div class="w-10 h-10 rounded-xl bg-amber-400/15 text-amber-400 flex items-center justify-center text-lg mb-4">
-                                <i class="fa-solid fa-feather-pointed"></i>
-                            </div>
-                            <h3 class="font-display font-bold text-lg text-white">Featherweight</h3>
-                            <p class="mt-2 text-xs sm:text-sm text-slate-400 leading-relaxed">
-                                Takes up a fraction of traditional native apps—preserving your phone's storage and battery life.
-                            </p>
-                        </div>
-
-                        <div class="bg-navy-950/90 border border-slate-800/90 p-6 rounded-2xl">
-                            <div class="w-10 h-10 rounded-xl bg-emerald-400/15 text-emerald-400 flex items-center justify-center text-lg mb-4">
-                                <i class="fa-solid fa-arrows-rotate"></i>
-                            </div>
-                            <h3 class="font-display font-bold text-lg text-white">Always Up-to-Date</h3>
-                            <p class="mt-2 text-xs sm:text-sm text-slate-400 leading-relaxed">
-                                New features and roasts deploy automatically in the cloud—you always open the latest build.
-                            </p>
-                        </div>
-
-                        <div class="bg-navy-950/90 border border-slate-800/90 p-6 rounded-2xl">
-                            <div class="w-10 h-10 rounded-xl bg-indigo-400/15 text-indigo-400 flex items-center justify-center text-lg mb-4">
-                                <i class="fa-solid fa-wifi"></i>
-                            </div>
-                            <h3 class="font-display font-bold text-lg text-white">Offline Resilient</h3>
-                            <p class="mt-2 text-xs sm:text-sm text-slate-400 leading-relaxed">
-                                Smart service workers keep core screens and cached memories accessible even with spotty reception.
-                            </p>
-                        </div>
-
-                        <div class="bg-navy-950/90 border border-slate-800/90 p-6 rounded-2xl">
-                            <div class="w-10 h-10 rounded-xl bg-rose-400/15 text-rose-400 flex items-center justify-center text-lg mb-4">
-                                <i class="fa-solid fa-shield-halved"></i>
-                            </div>
-                            <h3 class="font-display font-bold text-lg text-white">Privacy First</h3>
-                            <p class="mt-2 text-xs sm:text-sm text-slate-400 leading-relaxed">
-                                Runs securely over HTTPS with no invasive third-party ad SDKs tracking you across apps.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- User Reviews & Buzz Section -->
-    <section id="reviews" class="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+        <div class="projects-grid">
+          <!-- Project #1: Timetax -->
+          <article class="card">
             <div>
-                <span class="text-xs font-bold uppercase tracking-widest text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">Community Feedback</span>
-                <h2 class="mt-4 font-display font-extrabold text-3xl sm:text-5xl text-navy-950 tracking-tight">
-                    User Reviews & Buzz
-                </h2>
-                <p class="mt-3 text-slate-600 text-base sm:text-lg max-w-2xl">
-                    Hear from beta testers, friend groups, and travelers using MadMoe PWAs every day.
-                </p>
+              <div class="badge"><span class="badge-dot"></span> Project #1 · In Development</div>
+              <h3>Timetax</h3>
+              <p>
+                A mock-bureaucratic, sharp-witted interactive experience turning everyday time, deadlines, and life friction into an official audit you actually want to play.
+              </p>
             </div>
+            <div class="card-meta">
+              <span>Progressive Web App</span>
+              <span>Status: Active Build</span>
+            </div>
+          </article>
 
-            <!-- Filter Pills -->
-            <div class="flex flex-wrap gap-2">
-                <button onclick="filterReviews('all')" data-filter="all" class="review-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-950 text-white transition-all cursor-pointer">
-                    All Apps
-                </button>
-                <button onclick="filterReviews('timetax')" data-filter="timetax" class="review-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-200/80 text-slate-700 hover:bg-slate-300 transition-all cursor-pointer">
-                    TimeTax
-                </button>
-                <button onclick="filterReviews('mydecades')" data-filter="mydecades" class="review-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-200/80 text-slate-700 hover:bg-slate-300 transition-all cursor-pointer">
-                    MyDecades
-                </button>
-                <button onclick="filterReviews('cityrooms')" data-filter="cityrooms" class="review-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-200/80 text-slate-700 hover:bg-slate-300 transition-all cursor-pointer">
-                    City Rooms
-                </button>
+          <!-- Project #2: LGBTQ+ Community Platform -->
+          <article class="card">
+            <div>
+              <div class="badge"><span class="badge-dot"></span> Project #2 · In Development</div>
+              <h3>LGBTQ+ Community Platform</h3>
+              <p>
+                An evolving social, local discovery, and nightlife connection platform (currently undergoing rebranding from City Rooms) designed to connect communities, venues, and real-world events.
+              </p>
             </div>
+            <div class="card-meta">
+              <span>Progressive Web App</span>
+              <span>Status: Rebranding &amp; Build</span>
+            </div>
+          </article>
         </div>
-
-        <!-- Reviews Grid -->
-        <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <!-- Review 1: TimeTax -->
-            <div data-app="timetax" class="review-card bg-white p-7 rounded-3xl border border-slate-200/90 shadow-md flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">TimeTax</span>
-                        <div class="text-amber-400 text-sm">
-                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                        </div>
-                    </div>
-                    <p class="text-slate-700 text-sm sm:text-base leading-relaxed italic">
-                        "Our group chat used to argue over who was always late to dinner. Now we just start the Active Wait timer and check The Weekly Roast. The Petty Points Public Record is undefeated!"
-                    </p>
-                </div>
-                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-full bg-navy-900 text-amber-400 font-bold flex items-center justify-center text-sm">PM</div>
-                    <div>
-                        <div class="font-bold text-sm text-navy-950">Patrick M.</div>
-                        <div class="text-xs text-slate-500">Minneapolis, MN • Verified Tester</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Review 2: MyDecades -->
-            <div data-app="mydecades" class="review-card bg-white p-7 rounded-3xl border border-slate-200/90 shadow-md flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">MyDecades</span>
-                        <div class="text-amber-400 text-sm">
-                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                        </div>
-                    </div>
-                    <p class="text-slate-700 text-sm sm:text-base leading-relaxed italic">
-                        "MyDecades feels like opening a digital shoebox of your favorite eras. Mapping out my 90s high school memories and 2000s road trips brought back stories I hadn't thought about in years."
-                    </p>
-                </div>
-                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-full bg-indigo-900 text-indigo-200 font-bold flex items-center justify-center text-sm">SL</div>
-                    <div>
-                        <div class="font-bold text-sm text-navy-950">Sarah L.</div>
-                        <div class="text-xs text-slate-500">St. Paul, MN • Early Adopter</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Review 3: City Rooms -->
-            <div data-app="cityrooms" class="review-card bg-white p-7 rounded-3xl border border-slate-200/90 shadow-md flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">City Rooms</span>
-                        <div class="text-amber-400 text-sm">
-                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                        </div>
-                    </div>
-                    <p class="text-slate-700 text-sm sm:text-base leading-relaxed italic">
-                        "So clean and snappy! I saved City Rooms right to my home screen before a weekend trip and browsed rooms in seconds without dealing with bloated travel apps or endless pop-ups."
-                    </p>
-                </div>
-                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-full bg-emerald-900 text-emerald-200 font-bold flex items-center justify-center text-sm">DK</div>
-                    <div>
-                        <div class="font-bold text-sm text-navy-950">Devon K.</div>
-                        <div class="text-xs text-slate-500">Chicago, IL • Weekend Traveler</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Review 4: TimeTax -->
-            <div data-app="timetax" class="review-card bg-white p-7 rounded-3xl border border-slate-200/90 shadow-md flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">TimeTax</span>
-                        <div class="text-amber-400 text-sm">
-                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                        </div>
-                    </div>
-                    <p class="text-slate-700 text-sm sm:text-base leading-relaxed italic">
-                        "The Excuse Hall of Fame alone is worth installing TimeTax. Instead of getting annoyed when someone says 'I'm 5 minutes away' for the third time, we just log the tax and laugh."
-                    </p>
-                </div>
-                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-full bg-slate-800 text-amber-400 font-bold flex items-center justify-center text-sm">JR</div>
-                    <div>
-                        <div class="font-bold text-sm text-navy-950">Jordan R.</div>
-                        <div class="text-xs text-slate-500">Bloomington, MN • Beta User</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Review 5: City Rooms -->
-            <div data-app="cityrooms" class="review-card bg-white p-7 rounded-3xl border border-slate-200/90 shadow-md flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">City Rooms</span>
-                        <div class="text-amber-400 text-sm">
-                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                        </div>
-                    </div>
-                    <p class="text-slate-700 text-sm sm:text-base leading-relaxed italic">
-                        "The interface is intuitive from the very first tap. Everything loads instantaneously on mobile data, and the room cards give you exactly the details you actually care about."
-                    </p>
-                </div>
-                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-full bg-teal-900 text-teal-200 font-bold flex items-center justify-center text-sm">AT</div>
-                    <div>
-                        <div class="font-bold text-sm text-navy-950">Elena T.</div>
-                        <div class="text-xs text-slate-500">Madison, WI • Verified User</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Review 6: MyDecades -->
-            <div data-app="mydecades" class="review-card bg-white p-7 rounded-3xl border border-slate-200/90 shadow-md flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">MyDecades</span>
-                        <div class="text-amber-400 text-sm">
-                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                        </div>
-                    </div>
-                    <p class="text-slate-700 text-sm sm:text-base leading-relaxed italic">
-                        "Unlike noisy social media feeds, MyDecades is personal and meaningful. My family spent an entire Sunday evening adding milestones from the 80s and 90s together."
-                    </p>
-                </div>
-                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-full bg-purple-900 text-purple-200 font-bold flex items-center justify-center text-sm">MB</div>
-                    <div>
-                        <div class="font-bold text-sm text-navy-950">Marcus B.</div>
-                        <div class="text-xs text-slate-500">Duluth, MN • Family Historian</div>
-                    </div>
-                </div>
-            </div>
-        </div>
+      </div>
     </section>
 
-    <!-- About Founder & Studio Section -->
-    <section id="about" class="py-16 sm:py-24 bg-slate-100 border-t border-slate-200/80">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-lg flex flex-col md:flex-row items-center gap-8 sm:gap-12">
-                <div class="w-24 h-24 sm:w-32 sm:h-32 rounded-3xl bg-gradient-to-br from-navy-950 via-navy-800 to-slate-800 flex flex-col items-center justify-center text-amber-400 shrink-0 shadow-xl border border-slate-700">
-                    <span class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight">ERM</span>
-                    <span class="text-[10px] uppercase tracking-widest text-slate-300 mt-1">Founder</span>
-                </div>
-                <div class="text-center md:text-left">
-                    <span class="text-xs font-bold uppercase tracking-widest text-amber-600">About the Studio</span>
-                    <h2 class="mt-2 font-display font-extrabold text-2xl sm:text-3xl text-navy-950">
-                        Built with Purpose & Personality in Minneapolis
-                    </h2>
-                    <p class="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
-                        Founded by <strong>Erik Raymond Moe</strong>, <strong>MadMoe Enterprises, LLC</strong> is an independent software studio dedicated to crafting accessible, fast, and memorable Progressive Web Apps. We believe software should solve real everyday problems—whether that's finding a great room in the city, preserving life's best decades, or making sure your friends finally show up on time.
-                    </p>
-                    <div class="mt-6 flex flex-wrap items-center justify-center md:justify-start gap-4 text-xs font-semibold text-slate-600">
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100">
-                            <i class="fa-solid fa-building text-navy-800"></i> MadMoe Enterprises, LLC
-                        </span>
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100">
-                            <i class="fa-solid fa-location-dot text-emerald-600"></i> Minneapolis, MN
-                        </span>
-                        <button onclick="openContactModal()" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-navy-950 font-bold transition-colors cursor-pointer">
-                            <i class="fa-solid fa-envelope"></i> Connect with Erik
-                        </button>
-                    </div>
-                </div>
-            </div>
+    <!-- Story -->
+    <section id="story">
+      <div class="container">
+        <div class="section-label">About Us</div>
+        <h2 class="section-title">Two Partners. Zero Corporate Fluff.</h2>
+        <div class="story-box">
+          <p>
+            MadMoe Enterprises, LLC is a two-person venture started by me and Patrick—ready to see how far we can push a partnership when we put everything we have into one roof. Starting a business together is a challenge all on its own, and we aren't pretending it's going to be smooth every single day.
+          </p>
+          <p>
+            We've already learned a few lessons that humbled us, and we know we'll face personal issues along the way. That's just real life. What matters is how we deal with it when it shows up. Our goal is simple: stay straight with each other, put real energy into the work, back each other up when things get heavy, and come out stronger on the other side. We don't take this lightly, even when we're keeping things lighthearted and having fun doing it.
+          </p>
         </div>
+      </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="bg-navy-950 text-slate-400 border-t border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-10 border-b border-slate-800/80">
-                <!-- Brand -->
-                <div class="md:col-span-2">
-                    <div class="flex items-center gap-3">
-                        <div class="w-9 h-9 rounded-xl bg-amber-400 flex items-center justify-center text-navy-950 font-display font-extrabold text-lg">
-                            M
-                        </div>
-                        <span class="font-display font-bold text-white text-lg">MadMoe Enterprises, LLC</span>
-                    </div>
-                    <p class="mt-4 text-sm text-slate-400 max-w-md leading-relaxed">
-                        Building playful, practical Progressive Web Apps from Minneapolis, Minnesota. Designed for instant mobile and desktop access.
-                    </p>
-                    <p class="mt-3 text-xs text-slate-500">
-                        <i class="fa-solid fa-globe mr-1.5 text-amber-400"></i>madmoeenterprises.com
-                    </p>
-                </div>
+    <!-- Founders -->
+    <section id="founders">
+      <div class="container">
+        <div class="section-label">Leadership</div>
+        <h2 class="section-title">The Co-Founders</h2>
+        <div class="founders-grid">
+          <div class="founder-card">
+            <div class="founder-role">Co-Founder</div>
+            <h3>Erik R. Moe</h3>
+            <p>
+              Leading product architecture, PWA engineering, brand direction, and digital infrastructure for MadMoe Enterprises, LLC.
+            </p>
+          </div>
 
-                <!-- Applications Links -->
-                <div>
-                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Applications</h4>
-                    <ul class="space-y-2.5 text-sm">
-                        <li>
-                            <button onclick="openAppModal('timetax')" class="hover:text-amber-400 transition-colors cursor-pointer">TimeTax (Moe's Time Tracker)</button>
-                        </li>
-                        <li>
-                            <button onclick="openAppModal('mydecades')" class="hover:text-amber-400 transition-colors cursor-pointer">MyDecades</button>
-                        </li>
-                        <li>
-                            <a href="https://cityroomsproject2026.web.app/" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors inline-flex items-center gap-1.5">
-                                <span>City Rooms</span>
-                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Company Links -->
-                <div>
-                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Studio</h4>
-                    <ul class="space-y-2.5 text-sm">
-                        <li><a href="#pwa-guide" class="hover:text-white transition-colors">How PWAs Work</a></li>
-                        <li><a href="#reviews" class="hover:text-white transition-colors">User Reviews</a></li>
-                        <li><a href="#about" class="hover:text-white transition-colors">About Erik Raymond Moe</a></li>
-                        <li><button onclick="openContactModal()" class="hover:text-amber-400 transition-colors cursor-pointer">Contact & Support</button></li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-                <p>&copy; 2026 MadMoe Enterprises, LLC. All rights reserved. Minneapolis, MN.</p>
-                <p>Created by Erik Raymond Moe</p>
-            </div>
+          <div class="founder-card">
+            <div class="founder-role">Co-Founder</div>
+            <h3>Patrick</h3>
+            <p>
+              Co-founder and partner at MadMoe Enterprises, LLC. Bio and direct focus areas coming soon.
+            </p>
+          </div>
         </div>
-    </footer>
+      </div>
+    </section>
 
-    <!-- INTERACTIVE APP PREVIEW MODAL (For TimeTax & MyDecades) -->
-    <div id="app-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/80 backdrop-blur-sm">
-        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 animate-[fadeIn_0.2s_ease-out]">
-            <div id="app-modal-header" class="p-6 bg-navy-950 text-white flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <span id="app-modal-icon" class="text-2xl">⏱️</span>
-                    <div>
-                        <h3 id="app-modal-title" class="font-display font-bold text-xl">App Preview</h3>
-                        <p id="app-modal-subtitle" class="text-xs text-amber-400">Progressive Web App</p>
-                    </div>
-                </div>
-                <button onclick="closeModal('app-modal')" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <div id="app-modal-body" class="p-6 sm:p-8 text-slate-700 space-y-4">
-                <!-- Populated dynamically via JS -->
-            </div>
-            <div class="px-6 pb-6 flex flex-col sm:flex-row gap-3">
-                <button onclick="closeModal('app-modal'); openContactModal();" class="flex-1 py-3 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy-950 font-bold text-sm transition-all cursor-pointer">
-                    Request Early Access / Link
-                </button>
-                <button onclick="closeModal('app-modal')" class="py-3 px-5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition-all cursor-pointer">
-                    Close
-                </button>
-            </div>
+    <!-- Contact -->
+    <section id="contact" style="border-bottom: none;">
+      <div class="container">
+        <div class="section-label">Direct Lines</div>
+        <h2 class="section-title">Contact MadMoe Enterprises</h2>
+        <p class="section-desc">
+          Reach out directly to our team for partnerships, press inquiries, or legal correspondence.
+        </p>
+
+        <div class="contact-grid">
+          <a href="mailto:erik@madmoeenterprises.com" class="contact-item">
+            <small>Erik R. Moe</small>
+            <span>erik@madmoeenterprises.com</span>
+          </a>
+          <a href="mailto:patrick@madmoeenterprises.com" class="contact-item">
+            <small>Patrick</small>
+            <span>patrick@madmoeenterprises.com</span>
+          </a>
+          <a href="mailto:press@madmoeenterprises.com" class="contact-item">
+            <small>Media &amp; Press</small>
+            <span>press@madmoeenterprises.com</span>
+          </a>
+          <a href="mailto:legal@madmoeenterprises.com" class="contact-item">
+            <small>Legal &amp; Compliance</small>
+            <span>legal@madmoeenterprises.com</span>
+          </a>
         </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 MadMoe Enterprises, LLC. All rights reserved.</div>
+      <div>*we had to call it something.</div>
     </div>
+  </footer>
 
-    <!-- PWA INSTALL QUICK-GUIDE MODAL -->
-    <div id="install-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/80 backdrop-blur-sm">
-        <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200">
-            <div class="p-6 bg-navy-950 text-white flex items-center justify-between">
-                <div>
-                    <h3 id="install-modal-title" class="font-display font-bold text-lg">Install PWA</h3>
-                    <p class="text-xs text-emerald-400">Instant Home Screen Setup</p>
-                </div>
-                <button onclick="closeModal('install-modal')" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <div class="p-6 space-y-4 text-sm text-slate-700">
-                <p>No App Store or Google Play download required! Follow these quick steps:</p>
-                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
-                    <p><strong>📱 iOS (Safari):</strong> Tap the <strong>Share</strong> button, then tap <strong>"Add to Home Screen"</strong>.</p>
-                    <p><strong>🤖 Android (Chrome):</strong> Tap the <strong>three dots (⋮)</strong> menu, then tap <strong>"Install app"</strong> or <strong>"Add to Home screen"</strong>.</p>
-                    <p><strong>💻 Desktop (Chrome/Edge):</strong> Click the <strong>Install icon</strong> on the right side of the address bar.</p>
-                </div>
-                <button onclick="closeModal('install-modal')" class="w-full py-3 rounded-xl bg-navy-950 text-white font-semibold hover:bg-navy-800 transition-colors cursor-pointer">
-                    Got It!
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- CONTACT MODAL -->
-    <div id="contact-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/80 backdrop-blur-sm">
-        <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200">
-            <div class="p-6 bg-navy-950 text-white flex items-center justify-between">
-                <div>
-                    <h3 class="font-display font-bold text-xl">Contact MadMoe</h3>
-                    <p class="text-xs text-amber-400">MadMoe Enterprises, LLC • Minneapolis, MN</p>
-                </div>
-                <button onclick="closeModal('contact-modal')" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <form id="contact-form" onsubmit="handleContactSubmit(event)" class="p-6 space-y-4">
-                <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Your Name</label>
-                    <input type="text" required placeholder="Alex Morgan" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none text-sm">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Email Address</label>
-                    <input type="email" required placeholder="alex@example.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none text-sm">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">App or Inquiry Topic</label>
-                    <select class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none text-sm bg-white">
-                        <option>TimeTax (Moe's Time Tracker)</option>
-                        <option>MyDecades</option>
-                        <option>City Rooms</option>
-                        <option>General Business / Partnership</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Message</label>
-                    <textarea rows="3" required placeholder="Tell us what you think or request an invite link..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none text-sm"></textarea>
-                </div>
-                <button type="submit" class="w-full py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-navy-950 font-bold text-sm shadow-md transition-all cursor-pointer">
-                    Send Message to Erik
-                </button>
-            </form>
-
-            <!-- Confirmation Message Box (Replaces alert()) -->
-            <div id="contact-success" class="hidden p-8 text-center space-y-4">
-                <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl mx-auto">
-                    <i class="fa-solid fa-check"></i>
-                </div>
-                <h4 class="font-display font-bold text-xl text-navy-950">Message Received!</h4>
-                <p class="text-sm text-slate-600">
-                    Thanks for reaching out to MadMoe Enterprises, LLC. Erik will review your note and get back to you shortly.
-                </p>
-                <button onclick="resetContactModal()" class="px-6 py-2.5 rounded-xl bg-navy-950 text-white text-sm font-semibold cursor-pointer">
-                    Done
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Interactive JavaScript -->
-    <script>
-        // Mobile Navigation Toggle
-        function toggleMobileMenu() {
-            const menu = document.getElementById('mobile-menu');
-            menu.classList.toggle('hidden');
-        }
-
-        // PWA Install Guide Tab Switcher
-        function switchInstallTab(os) {
-            const tabs = ['ios', 'android', 'desktop'];
-            tabs.forEach(t => {
-                const btn = document.getElementById('tab-' + t);
-                if (t === os) {
-                    btn.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-amber-400 text-navy-950 transition-all cursor-pointer';
-                } else {
-                    btn.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-all cursor-pointer';
-                }
-            });
-
-            const container = document.getElementById('install-instructions');
-            if (os === 'ios') {
-                container.innerHTML = `
-                    <div class="flex items-center gap-3">
-                        <span class="w-6 h-6 rounded-full bg-amber-400/20 text-amber-400 font-bold text-xs flex items-center justify-center shrink-0">1</span>
-                        <span>Open the app link in <strong>Safari</strong> on your iPhone or iPad.</span>
-                    </div>
-                    <div class="flex items-center gap-3">
-                        <span class="w-6 h-6 rounded-full bg-amber-400/20 text-amber-400 font-bold text-xs flex items-center justify-center shrink-0">2</span>
-                        <span>Tap the <strong>Share</strong> icon (<i class="fa-solid fa-arrow-up-from-bracket text-amber-400"></i>) at the bottom of your screen.</span>
-                    </div>
-                    <div class="flex items-center gap-3">
-                        <span class="w-6 h-6 rounded-full bg-amber-400/20 text-amber-400 font-bold text-xs flex items-center justify-center shrink-0">3</span>
-                        <span>Scroll down and select <strong>"Add to Home Screen"</strong> for a full-screen app icon.</span>
-                    </div>
-                `;
-            } else if (os === 'android') {
-                container.innerHTML = `
-                    <div class="flex items-center gap-3">
-                        <span class="w-6 h-6 rounded-full bg-emerald-400/20 text-emerald-400 font-bold text-xs flex items-center justify-center shrink-0">1</span>
-                        <span>Open the app link in <strong>Google Chrome</strong> on your Android device.</span>
-                    </div>
-                    <div class="flex items-center gap-3">
-                        <span class="w-6 h-6 rounded-full bg-emerald-400/20 text-emerald-400 font-bold text-xs flex items-center justify-center shrink-0">2</span>
-                        <span>Tap the <strong>three-dot menu (⋮)</strong> in the top-right corner of the browser.</span>
-                    </div>
-                    <div class="flex items-center gap-3">
-                        <span class="w-6 h-6 rounded-full bg-emerald-400/20 text-emerald-400 font-bold text-xs flex items-center justify-center shrink-0">3</span>
-                        <span>Tap <strong>"Install app"</strong> or <strong>"Add to Home screen"</strong> to launch natively.</span>
-                    </div>
-                `;
-            } else {
-                container.innerHTML = `
-                    <div class="flex items-center gap-3">
-                        <span class="w-6 h-6 rounded-full bg-indigo-400/20 text-indigo-400 font-bold text-xs flex items-center justify-center shrink-0">1</span>
-                        <span>Open the PWA URL in <strong>Chrome, Edge, or Brave</strong> on Windows or Mac.</span>
-                    </div>
-                    <div class="flex items-center gap-3">
-                        <span class="w-6 h-6 rounded-full bg-indigo-400/20 text-indigo-400 font-bold text-xs flex items-center justify-center shrink-0">2</span>
-                        <span>Look for the <strong>Install App icon</strong> inside the right edge of the URL address bar.</span>
-                    </div>
-                    <div class="flex items-center gap-3">
-                        <span class="w-6 h-6 rounded-full bg-indigo-400/20 text-indigo-400 font-bold text-xs flex items-center justify-center shrink-0">3</span>
-                        <span>Click <strong>Install</strong> to run it in its own standalone desktop window.</span>
-                    </div>
-                `;
-            }
-        }
-
-        // Interactive App Preview Modal Logic
-        let previewTimerInterval = null;
-
-        function openAppModal(appKey) {
-            const modal = document.getElementById('app-modal');
-            const title = document.getElementById('app-modal-title');
-            const subtitle = document.getElementById('app-modal-subtitle');
-            const icon = document.getElementById('app-modal-icon');
-            const body = document.getElementById('app-modal-body');
-
-            if (previewTimerInterval) clearInterval(previewTimerInterval);
-
-            if (appKey === 'timetax') {
-                icon.textContent = '⏱️';
-                title.textContent = 'TimeTax (Moe\'s Time Tracker)';
-                subtitle.textContent = 'Gamified Social Accountability PWA';
-                body.innerHTML = `
-                    <div class="bg-navy-950 text-white p-5 rounded-2xl border border-slate-800">
-                        <div class="flex justify-between items-center text-xs text-slate-400 mb-2">
-                            <span>LIVE DEMO: ACTIVE WAIT TIMER</span>
-                            <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold">TAXING IN PROGRESS</span>
-                        </div>
-                        <div id="live-demo-clock" class="font-mono text-3xl font-extrabold text-amber-400">00:12:04</div>
-                        <div class="mt-4 grid grid-cols-2 gap-2 text-xs">
-                            <div class="bg-white text-navy-950 font-bold p-2.5 rounded-xl flex items-center gap-2">
-                                <span>🔥</span><span>The Weekly Roast</span>
-                            </div>
-                            <div class="bg-white text-navy-950 font-bold p-2.5 rounded-xl flex items-center gap-2">
-                                <span>🏆</span><span>Trophy Case</span>
-                            </div>
-                            <div class="bg-white text-navy-950 font-bold p-2.5 rounded-xl flex items-center gap-2">
-                                <span>🎭</span><span>Excuse Hall of Fame</span>
-                            </div>
-                            <div class="bg-white text-navy-950 font-bold p-2.5 rounded-xl flex items-center gap-2">
-                                <span>⚖️</span><span>The Excuse Exchange</span>
-                            </div>
-                        </div>
-                    </div>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        <strong>TimeTax</strong> is currently gearing up for its official public launch! Request an early-access invite link to start tracking Petty Points with your crew.
-                    </p>
-                `;
-
-                // Animate mini countdown/up clock inside modal
-                let seconds = 724;
-                previewTimerInterval = setInterval(() => {
-                    seconds++;
-                    const hrs = String(Math.floor(seconds / 3600)).padStart(2, '0');
-                    const mins = String(Math.floor((seconds % 3600) / 60)).padStart(2, '0');
-                    const secs = String(seconds % 60).padStart(2, '0');
-                    const el = document.getElementById('live-demo-clock');
-                    if (el) el.textContent = `${hrs}:${mins}:${secs}`;
-                }, 1000);
-
-            } else if (appKey === 'mydecades') {
-                icon.textContent = '📼';
-                title.textContent = 'MyDecades';
-                subtitle.textContent = 'Nostalgic Eras & Memory Timeline PWA';
-                body.innerHTML = `
-                    <div class="bg-gradient-to-br from-indigo-950 to-purple-950 text-white p-5 rounded-2xl border border-indigo-800/60 space-y-3">
-                        <div class="text-xs font-bold uppercase tracking-wider text-purple-300">Interactive Era Capsule</div>
-                        <div class="p-3 rounded-xl bg-white/10 border border-white/15">
-                            <div class="text-xs text-amber-300 font-bold">1990s • Golden Era</div>
-                            <div class="text-sm font-semibold mt-0.5">First Cassette Walkman & Twin Cities Summers</div>
-                            <div class="text-xs text-slate-300 mt-1">3 Photos • 2 Soundtrack Notes • Milestone Saved</div>
-                        </div>
-                        <div class="p-3 rounded-xl bg-white/10 border border-white/15">
-                            <div class="text-xs text-emerald-300 font-bold">2010s • New Horizons</div>
-                            <div class="text-sm font-semibold mt-0.5">Launching New Ventures & Road Trips</div>
-                            <div class="text-xs text-slate-300 mt-1">5 Photos • Verified Memory Capsule</div>
-                        </div>
-                    </div>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        <strong>MyDecades</strong> lets you preserve your favorite life chapters across every decade in a fast, private, installable web app.
-                    </p>
-                `;
-            }
-
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function openInstallModal(appName) {
-            document.getElementById('install-modal-title').textContent = `Install ${appName}`;
-            const modal = document.getElementById('install-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function openContactModal() {
-            const modal = document.getElementById('contact-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeModal(id) {
-            if (previewTimerInterval) clearInterval(previewTimerInterval);
-            const modal = document.getElementById(id);
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        // Contact Form Submission Handler
-        function handleContactSubmit(e) {
-            e.preventDefault();
-            document.getElementById('contact-form').classList.add('hidden');
-            document.getElementById('contact-success').classList.remove('hidden');
-        }
-
-        function resetContactModal() {
-            document.getElementById('contact-form').reset();
-            document.getElementById('contact-form').classList.remove('hidden');
-            document.getElementById('contact-success').classList.add('hidden');
-            closeModal('contact-modal');
-        }
-
-        // Filter Reviews by App
-        function filterReviews(appFilter) {
-            const buttons = document.querySelectorAll('.review-filter-btn');
-            buttons.forEach(btn => {
-                if (btn.getAttribute('data-filter') === appFilter) {
-                    btn.className = 'review-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-950 text-white transition-all cursor-pointer';
-                } else {
-                    btn.className = 'review-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-200/80 text-slate-700 hover:bg-slate-300 transition-all cursor-pointer';
-                }
-            });
-
-            const cards = document.querySelectorAll('.review-card');
-            cards.forEach(card => {
-                if (appFilter === 'all' || card.getAttribute('data-app') === appFilter) {
-                    card.classList.remove('hidden');
-                } else {
-                    card.classList.add('hidden');
-                }
-            });
-        }
-
-        // Close modals on Escape key or backdrop click
-        window.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                closeModal('app-modal');
-                closeModal('install-modal');
-                closeModal('contact-modal');
-            }
-        });
-    </script>
 </body>
 </html>
