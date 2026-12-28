@@ -4,48 +4,79 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MadMoe Enterprises, LLC | Not your ordinary company. Never ordinary ideas.</title>
-  <meta name="description" content="MadMoe Enterprises, LLC — Not your ordinary company. Never ordinary ideas. Built by Erik R. Moe and Patrick in Minneapolis." />
+  <meta name="description" content="MadMoe Enterprises, LLC — Independent Minneapolis venture and software studio building SafeHarbor50, Timetax, and unconventional Progressive Web Apps. Co-founded by Erik R. Moe and Patrick Madsen." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111215' stroke='%23c6ff00' stroke-width='4'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' fill='%23c6ff00' font-family='Arial,sans-serif' font-size='36' font-weight='800'%3EM%3C/text%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.madmoeenterprises.com/" />
+  <meta property="og:title" content="MadMoe Enterprises, LLC | Not your ordinary company. Never ordinary ideas." />
+  <meta property="og:description" content="Independent Minneapolis venture and software studio building SafeHarbor50, Timetax, and high-personality Progressive Web Apps." />
+  <meta property="og:image" content="https://www.madmoeenterprises.com/4%20%C2%B7%20Fed-Up%20Lime%401x.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MadMoe Enterprises, LLC | Not your ordinary company. Never ordinary ideas." />
+  <meta name="twitter:description" content="Independent Minneapolis studio building SafeHarbor50, Timetax, and unconventional Progressive Web Apps." />
+  <meta name="twitter:image" content="https://www.madmoeenterprises.com/4%20%C2%B7%20Fed-Up%20Lime%401x.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid #c6ff00;
+      outline-offset: 2px;
+    }
+  </style>
 </head>
 <body class="bg-[#111215] text-[#f4f4f6] font-['Inter'] antialiased selection:bg-[#c6ff00] selection:text-[#111215]">
 
   <!-- Top Navigation -->
-  <header class="sticky top-0 z-50 bg-[#111215]/90 backdrop-blur border-b border-[#2a2d36]">
-    <div class="max-w-5xl mx-auto px-6 h-20 flex items-center justify-between">
-      <a href="#" class="flex items-center">
-        <img src="4%20%C2%B7%20Fed-Up%20Lime%401x.png" alt="MadMoe Enterprises, LLC" class="h-12 w-auto object-contain rounded" />
+  <header class="sticky top-0 z-50 bg-[#111215]/95 backdrop-blur border-b border-[#2a2d36]">
+    <div class="max-w-5xl mx-auto px-5 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-2.5 shrink-0" aria-label="MadMoe Enterprises, LLC Home">
+        <img src="4%20%C2%B7%20Fed-Up%20Lime%401x.png" alt="MadMoe Enterprises, LLC" class="h-10 sm:h-11 w-auto object-contain rounded border border-[#2a2d36]/60" />
       </a>
-      <nav class="hidden sm:flex items-center gap-7 text-sm text-gray-400">
+      <nav class="hidden sm:flex items-center gap-7 text-sm text-gray-300" aria-label="Primary navigation">
         <a href="#projects" class="hover:text-[#c6ff00] transition">Projects</a>
         <a href="#story" class="hover:text-[#c6ff00] transition">Our Story</a>
         <a href="#founders" class="hover:text-[#c6ff00] transition">Founders</a>
         <a href="#contact" class="hover:text-[#c6ff00] transition">Contact</a>
       </nav>
-      <a href="mailto:erik@madmoeenterprises.com" class="bg-[#c6ff00] text-[#111215] font-semibold text-sm px-4 py-2 rounded-full hover:opacity-90 transition">
-        Get in Touch
-      </a>
+      <div class="flex items-center gap-2.5">
+        <a href="#contact" class="bg-[#c6ff00] text-[#111215] font-semibold text-sm px-4 py-2 rounded-full hover:opacity-90 transition whitespace-nowrap">
+          Get in Touch
+        </a>
+        <button type="button" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav" class="sm:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#2a2d36] bg-[#181a1f] text-gray-200 hover:border-[#c6ff00] transition">
+          <svg id="mobile-menu-icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <svg id="mobile-menu-icon-close" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
     </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <nav id="mobile-nav" class="hidden sm:hidden border-t border-[#2a2d36] bg-[#14161b] px-5 py-3 space-y-1 text-sm" aria-label="Mobile navigation">
+      <a href="#projects" class="block px-3 py-2.5 rounded-lg text-gray-200 hover:bg-[#181a1f] hover:text-[#c6ff00] transition">Projects</a>
+      <a href="#story" class="block px-3 py-2.5 rounded-lg text-gray-200 hover:bg-[#181a1f] hover:text-[#c6ff00] transition">Our Story</a>
+      <a href="#founders" class="block px-3 py-2.5 rounded-lg text-gray-200 hover:bg-[#181a1f] hover:text-[#c6ff00] transition">Founders</a>
+      <a href="#contact" class="block px-3 py-2.5 rounded-lg text-gray-200 hover:bg-[#181a1f] hover:text-[#c6ff00] transition">Contact</a>
+      <a href="https://safeharbor50.web.app/" target="_blank" rel="noopener noreferrer" class="block px-3 py-2.5 rounded-lg text-[#c6ff00] font-semibold hover:bg-[#181a1f] transition">Visit SafeHarbor50 &nearr;</a>
+    </nav>
   </header>
 
   <main>
     <!-- Hero Section -->
-    <section class="py-16 sm:py-24 px-6 text-center border-b border-[#2a2d36]">
+    <section class="py-10 sm:py-14 px-5 sm:px-6 text-center border-b border-[#2a2d36]">
       <div class="max-w-3xl mx-auto">
         <img
           src="4%20%C2%B7%20Fed-Up%20Lime%401x.png"
           alt="MadMoe Enterprises — Est. 2026 — *we had to call it something."
-          class="mx-auto w-full max-w-md h-auto mb-8 rounded-xl"
+          class="mx-auto w-full max-w-[260px] sm:max-w-xs h-auto mb-6 rounded-xl border border-[#2a2d36]/80"
         />
-        <h1 class="font-['Plus_Jakarta_Sans'] text-3xl sm:text-5xl font-extrabold tracking-tight mb-5">
+        <h1 class="font-['Plus_Jakarta_Sans'] text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-4">
           Not your ordinary company. <span class="text-[#c6ff00]">Never ordinary ideas.</span>
         </h1>
-        <p class="text-gray-400 text-lg max-w-2xl mx-auto mb-8">
-          An independent venture and software studio building Progressive Web Apps, community platforms, and unconventional digital products.
+        <p class="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto mb-7">
+          An independent Minneapolis venture and software studio building Progressive Web Apps, community platforms, and unconventional digital products.
         </p>
-        <div class="flex flex-wrap justify-center gap-4">
+        <div class="flex flex-wrap justify-center gap-3.5">
           <a href="#projects" class="bg-[#c6ff00] text-[#111215] font-semibold px-6 py-3 rounded-full hover:opacity-90 transition">
             Explore Current Projects
           </a>
@@ -56,75 +87,79 @@
       </div>
     </section>
 
-    <!-- Projects (Only Project #1 & Project #2) -->
-    <section id="projects" class="py-20 px-6 border-b border-[#2a2d36]">
+    <!-- Projects -->
+    <section id="projects" class="scroll-mt-24 py-16 sm:py-20 px-5 sm:px-6 border-b border-[#2a2d36]">
       <div class="max-w-5xl mx-auto">
         <p class="text-[#c6ff00] text-xs font-bold tracking-widest uppercase mb-2">Active Pipeline</p>
         <h2 class="font-['Plus_Jakarta_Sans'] text-3xl font-bold mb-3">What We’re Building</h2>
-        <p class="text-gray-400 max-w-2xl mb-10">
+        <p class="text-gray-300 max-w-2xl mb-10">
           Focused, high-personality web applications built from the ground up.
         </p>
 
-        <div class="grid md:grid-cols-2 gap-6">
-          <!-- Project #1 -->
-          <div class="bg-[#181a1f] border border-[#2a2d36] hover:border-[#c6ff00] rounded-2xl p-7 flex flex-col justify-between transition">
+        <div class="grid md:grid-cols-2 gap-6 items-stretch">
+          <!-- Project #1: Timetax -->
+          <article class="bg-[#181a1f] border border-[#2a2d36] rounded-2xl p-7 flex flex-col justify-between">
             <div>
               <span class="inline-flex items-center gap-2 bg-[#c6ff00]/10 text-[#c6ff00] text-xs font-semibold px-3 py-1 rounded-full mb-4">
                 <span class="w-1.5 h-1.5 rounded-full bg-[#c6ff00]"></span> Project #1 · In Development
               </span>
               <h3 class="text-xl font-bold mb-2">Timetax</h3>
-              <p class="text-gray-400 text-sm leading-relaxed mb-6">
+              <p class="text-gray-300 text-sm leading-relaxed mb-6">
                 A mock-bureaucratic, sharp-witted interactive experience turning everyday time, deadlines, and life friction into an official audit you actually want to play.
               </p>
             </div>
-            <div class="pt-4 border-t border-[#2a2d36] flex justify-between text-xs text-gray-400">
+            <div class="pt-4 border-t border-[#2a2d36] flex flex-wrap justify-between gap-2 text-xs text-gray-300">
               <span>Progressive Web App</span>
               <span>Status: Active Build</span>
             </div>
-          </div>
+          </article>
 
-          <!-- Project #2 -->
-          <div class="bg-[#181a1f] border border-[#2a2d36] hover:border-[#c6ff00] rounded-2xl p-7 flex flex-col justify-between transition">
+          <!-- Project #2: SafeHarbor50 -->
+          <article class="bg-[#181a1f] border border-[#c6ff00]/45 rounded-2xl p-7 flex flex-col justify-between">
             <div>
-              <span class="inline-flex items-center gap-2 bg-[#c6ff00]/10 text-[#c6ff00] text-xs font-semibold px-3 py-1 rounded-full mb-4">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#c6ff00]"></span> Project #2 · In Development
+              <span class="inline-flex items-center gap-2 bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 text-xs font-semibold px-3 py-1 rounded-full mb-4">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Project #2 · Live Nationwide
               </span>
-              <h3 class="text-xl font-bold mb-2">LGBTQ+ Community Platform</h3>
-              <p class="text-gray-400 text-sm leading-relaxed mb-6">
-                An evolving social, local discovery, and nightlife connection platform (currently undergoing rebranding from City Rooms) designed to connect communities, venues, and real-world events.
+              <h3 class="text-xl font-bold mb-2">SafeHarbor50</h3>
+              <p class="text-gray-300 text-sm leading-relaxed mb-5">
+                A free, community-first LGBTQ+ Progressive Web App connecting 286 city rooms across all 50 states and D.C.&mdash;featuring local events with host approval, verified state resources, 24/7 crisis hotlines, Quick Exit privacy, and 3-day travel itineraries.
               </p>
+              <a href="https://safeharbor50.web.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[#c6ff00] text-[#111215] font-semibold text-sm px-5 py-2.5 rounded-full hover:opacity-90 transition mb-6">
+                <span>Visit SafeHarbor50</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
             </div>
-            <div class="pt-4 border-t border-[#2a2d36] flex justify-between text-xs text-gray-400">
+            <div class="pt-4 border-t border-[#2a2d36] flex flex-wrap justify-between gap-2 text-xs text-gray-300">
               <span>Progressive Web App</span>
-              <span>Status: Rebranding &amp; Build</span>
+              <span>Status: Live (50 States + D.C.)</span>
             </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- Our Story -->
-    <section id="story" class="py-20 px-6 border-b border-[#2a2d36]">
+    <section id="story" class="scroll-mt-24 py-16 sm:py-20 px-5 sm:px-6 border-b border-[#2a2d36]">
       <div class="max-w-5xl mx-auto">
         <p class="text-[#c6ff00] text-xs font-bold tracking-widest uppercase mb-2">About Us</p>
         <h2 class="font-['Plus_Jakarta_Sans'] text-3xl font-bold mb-6">Two Partners. Zero Corporate Fluff.</h2>
-        <div class="bg-[#181a1f] border border-[#2a2d36] rounded-2xl p-8 text-gray-300 space-y-4 leading-relaxed">
+        <div class="bg-[#181a1f] border border-[#2a2d36] rounded-2xl p-7 sm:p-8 text-gray-300 space-y-4 leading-relaxed">
           <p>
-            MadMoe Enterprises, LLC is a two-person venture started by me and Patrick—ready to see how far we can push a partnership when we put everything we have into one roof. Starting a business together is a challenge all on its own, and we aren't pretending it's going to be smooth every single day.
+            MadMoe Enterprises, LLC is a two-person venture started by Erik R. Moe and Patrick Madsen&mdash;ready to see how far a partnership can go when everything sits under one roof. Building a company together is a challenge on its own, and we aren&rsquo;t pretending every day is smooth sailing.
           </p>
           <p>
-            We've already learned a few lessons that humbled us, and we know we'll face personal issues along the way. That's just real life. What matters is how we deal with it when it shows up. Our goal is simple: stay straight with each other, put real energy into the work, back each other up when things get heavy, and come out stronger on the other side. We don't take this lightly, even when we're keeping things lighthearted and having fun doing it.
+            We&rsquo;ve learned plenty of real-world lessons along the way. Our goal is simple: stay straight with each other, put real energy into the work, back each other up when things get heavy, and come out stronger on the other side. We don&rsquo;t take this lightly, even when we&rsquo;re keeping things lighthearted and having fun doing it.
           </p>
         </div>
       </div>
     </section>
 
     <!-- Founders -->
-    <section id="founders" class="py-20 px-6 border-b border-[#2a2d36]">
+    <section id="founders" class="scroll-mt-24 py-16 sm:py-20 px-5 sm:px-6 border-b border-[#2a2d36]">
       <div class="max-w-5xl mx-auto">
         <p class="text-[#c6ff00] text-xs font-bold tracking-widest uppercase mb-2">Leadership</p>
         <h2 class="font-['Plus_Jakarta_Sans'] text-3xl font-bold mb-8">The Co-Founders</h2>
-        <div class="grid md:grid-cols-2 gap-6">
+        <div class="grid md:grid-cols-2 gap-6 items-start">
           <!-- Erik R. Moe -->
           <div class="bg-[#181a1f] border border-[#2a2d36] rounded-2xl p-7">
             <div class="flex items-center gap-4 mb-4">
@@ -138,24 +173,24 @@
                 <h3 class="text-xl font-bold">Erik R. Moe</h3>
               </div>
             </div>
-            <p class="text-gray-400 text-sm leading-relaxed">
-              Before teaming up with Patrick to launch MadMoe Enterprises LLC, I worked mostly in customer service and across multiple areas of a major Minneapolis big-box retailer—starting at the corporate level in mail services, spending roughly 10 years at the third-party administrator handling that retailer's insurance claims, and—after a stretch of jobs that didn't work out in my favor and nearly four years of unemployment following the pandemic—later spending a few years at the store level. That mix gave me a real look at how different departments, systems, and processes come together, as well as how people are treated. Today, while currently unemployed and working through personal challenges, I'm focused on building this venture with Patrick to make it fun, successful, and a step toward better lives for both of us.
+            <p class="text-gray-300 text-sm leading-relaxed">
+              Based in Minneapolis, Erik brings a hands-on background in customer service and corporate operations from a major Twin Cities retailer&mdash;starting in corporate mail services, spending roughly a decade handling insurance claims at its third-party administrator, and working directly in customer-facing store roles. That across-the-board view of how systems, teams, and people come together drives his focus at MadMoe Enterprises, LLC: building practical, welcoming, high-personality digital products from the ground up.
             </p>
           </div>
 
-          <!-- Patrick -->
+          <!-- Patrick Madsen -->
           <div class="bg-[#181a1f] border border-[#2a2d36] rounded-2xl p-7">
             <div class="flex items-center gap-4 mb-4">
               <div class="w-16 h-16 rounded-full bg-[#c6ff00]/10 border-2 border-[#c6ff00] text-[#c6ff00] font-['Plus_Jakarta_Sans'] font-bold text-xl flex items-center justify-center shrink-0">
-                P
+                PM
               </div>
               <div>
                 <p class="text-[#c6ff00] text-xs font-bold tracking-wider uppercase mb-0.5">Co-Founder</p>
-                <h3 class="text-xl font-bold">Patrick</h3>
+                <h3 class="text-xl font-bold">Patrick Madsen</h3>
               </div>
             </div>
-            <p class="text-gray-400 text-sm leading-relaxed">
-              Co-founder and partner at MadMoe Enterprises, LLC. Bio and direct focus areas coming soon.
+            <p class="text-gray-300 text-sm leading-relaxed">
+              Co-founder and partner at MadMoe Enterprises, LLC, focusing on creative development and product strategy across the studio&rsquo;s growing lineup of web apps.
             </p>
           </div>
         </div>
@@ -163,40 +198,113 @@
     </section>
 
     <!-- Contact -->
-    <section id="contact" class="py-20 px-6">
+    <section id="contact" class="scroll-mt-24 py-16 sm:py-20 px-5 sm:px-6">
       <div class="max-w-5xl mx-auto">
         <p class="text-[#c6ff00] text-xs font-bold tracking-widest uppercase mb-2">Direct Lines</p>
         <h2 class="font-['Plus_Jakarta_Sans'] text-3xl font-bold mb-3">Contact MadMoe Enterprises</h2>
-        <p class="text-gray-400 mb-8">Reach out directly to our team for partnerships, press inquiries, or legal correspondence.</p>
+        <p class="text-gray-300 mb-8">Reach out directly to our team for partnerships, press inquiries, or legal correspondence.</p>
 
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <a href="mailto:erik@madmoeenterprises.com" class="bg-[#181a1f] border border-[#2a2d36] hover:border-[#c6ff00] rounded-xl p-5 transition">
-            <span class="block text-xs text-gray-400 mb-1">Erik R. Moe</span>
-            <span class="text-[#c6ff00] font-semibold text-sm break-all">erik@madmoeenterprises.com</span>
-          </a>
-          <a href="mailto:patrick@madmoeenterprises.com" class="bg-[#181a1f] border border-[#2a2d36] hover:border-[#c6ff00] rounded-xl p-5 transition">
-            <span class="block text-xs text-gray-400 mb-1">Patrick</span>
-            <span class="text-[#c6ff00] font-semibold text-sm break-all">patrick@madmoeenterprises.com</span>
-          </a>
-          <a href="mailto:press@madmoeenterprises.com" class="bg-[#181a1f] border border-[#2a2d36] hover:border-[#c6ff00] rounded-xl p-5 transition">
-            <span class="block text-xs text-gray-400 mb-1">Media &amp; Press</span>
-            <span class="text-[#c6ff00] font-semibold text-sm break-all">press@madmoeenterprises.com</span>
-          </a>
-          <a href="mailto:legal@madmoeenterprises.com" class="bg-[#181a1f] border border-[#2a2d36] hover:border-[#c6ff00] rounded-xl p-5 transition">
-            <span class="block text-xs text-gray-400 mb-1">Legal &amp; Compliance</span>
-            <span class="text-[#c6ff00] font-semibold text-sm break-all">legal@madmoeenterprises.com</span>
-          </a>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="bg-[#181a1f] border border-[#2a2d36] hover:border-[#c6ff00]/70 rounded-xl p-5 flex items-center justify-between gap-3 transition">
+            <a href="mailto:erik@madmoeenterprises.com" class="min-w-0 group">
+              <span class="block text-xs text-gray-300 mb-1">Erik R. Moe</span>
+              <span class="block text-[#c6ff00] font-semibold text-sm group-hover:underline">erik@madmoeenterprises.com</span>
+            </a>
+            <button type="button" data-copy-email="erik@madmoeenterprises.com" class="shrink-0 text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#111215] border border-[#2a2d36] text-gray-200 hover:border-[#c6ff00] hover:text-[#c6ff00] transition">Copy</button>
+          </div>
+
+          <div class="bg-[#181a1f] border border-[#2a2d36] hover:border-[#c6ff00]/70 rounded-xl p-5 flex items-center justify-between gap-3 transition">
+            <a href="mailto:patrick@madmoeenterprises.com" class="min-w-0 group">
+              <span class="block text-xs text-gray-300 mb-1">Patrick Madsen</span>
+              <span class="block text-[#c6ff00] font-semibold text-sm group-hover:underline">patrick@madmoeenterprises.com</span>
+            </a>
+            <button type="button" data-copy-email="patrick@madmoeenterprises.com" class="shrink-0 text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#111215] border border-[#2a2d36] text-gray-200 hover:border-[#c6ff00] hover:text-[#c6ff00] transition">Copy</button>
+          </div>
+
+          <div class="bg-[#181a1f] border border-[#2a2d36] hover:border-[#c6ff00]/70 rounded-xl p-5 flex items-center justify-between gap-3 transition">
+            <a href="mailto:press@madmoeenterprises.com" class="min-w-0 group">
+              <span class="block text-xs text-gray-300 mb-1">Media &amp; Press</span>
+              <span class="block text-[#c6ff00] font-semibold text-sm group-hover:underline">press@madmoeenterprises.com</span>
+            </a>
+            <button type="button" data-copy-email="press@madmoeenterprises.com" class="shrink-0 text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#111215] border border-[#2a2d36] text-gray-200 hover:border-[#c6ff00] hover:text-[#c6ff00] transition">Copy</button>
+          </div>
+
+          <div class="bg-[#181a1f] border border-[#2a2d36] hover:border-[#c6ff00]/70 rounded-xl p-5 flex items-center justify-between gap-3 transition">
+            <a href="mailto:legal@madmoeenterprises.com" class="min-w-0 group">
+              <span class="block text-xs text-gray-300 mb-1">Legal &amp; Compliance</span>
+              <span class="block text-[#c6ff00] font-semibold text-sm group-hover:underline">legal@madmoeenterprises.com</span>
+            </a>
+            <button type="button" data-copy-email="legal@madmoeenterprises.com" class="shrink-0 text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#111215] border border-[#2a2d36] text-gray-200 hover:border-[#c6ff00] hover:text-[#c6ff00] transition">Copy</button>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-[#2a2d36] py-8 px-6 text-sm text-gray-400">
-    <div class="max-w-5xl mx-auto flex flex-wrap justify-between items-center gap-4">
-      <div>&copy; 2026 MadMoe Enterprises, LLC. All rights reserved.</div>
-      <div>*we had to call it something.</div>
+  <footer class="border-t border-[#2a2d36] py-8 px-5 sm:px-6 text-sm text-gray-300">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+      <div>&copy; 2026 MadMoe Enterprises, LLC. All rights reserved. &middot; <span class="text-gray-400">*we had to call it something.</span></div>
+      <div class="flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs">
+        <a href="https://safeharbor50.web.app/" target="_blank" rel="noopener noreferrer" class="hover:text-[#c6ff00] transition">SafeHarbor50</a>
+        <a href="https://safeharbor50.web.app/legal.html" target="_blank" rel="noopener noreferrer" class="hover:text-[#c6ff00] transition">Legal &amp; Privacy</a>
+        <a href="https://safeharbor50.web.app/transparency.html" target="_blank" rel="noopener noreferrer" class="hover:text-[#c6ff00] transition">Safety &amp; Transparency</a>
+      </div>
     </div>
   </footer>
 
+  <script>
+    (function () {
+      const btn = document.getElementById("mobile-menu-btn");
+      const nav = document.getElementById("mobile-nav");
+      const iconOpen = document.getElementById("mobile-menu-icon-open");
+      const iconClose = document.getElementById("mobile-menu-icon-close");
+
+      function setMenuOpen(open) {
+        if (!nav || !btn) return;
+        nav.classList.toggle("hidden", !open);
+        btn.setAttribute("aria-expanded", String(open));
+        if (iconOpen) iconOpen.classList.toggle("hidden", open);
+        if (iconClose) iconClose.classList.toggle("hidden", !open);
+      }
+
+      if (btn && nav) {
+        btn.addEventListener("click", function () {
+          setMenuOpen(nav.classList.contains("hidden"));
+        });
+        nav.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            setMenuOpen(false);
+          });
+        });
+      }
+
+      document.querySelectorAll("[data-copy-email]").forEach(function (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          const email = copyBtn.getAttribute("data-copy-email") || "";
+          const showCopied = function () {
+            copyBtn.textContent = "Copied!";
+            setTimeout(function () { copyBtn.textContent = "Copy"; }, 2000);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(showCopied).catch(function () {
+              const ta = document.createElement("textarea");
+              ta.value = email;
+              document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand("copy"); showCopied(); } catch (e) {}
+              document.body.removeChild(ta);
+            });
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = email;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); showCopied(); } catch (e) {}
+            document.body.removeChild(ta);
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
